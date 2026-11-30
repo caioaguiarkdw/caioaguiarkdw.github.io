@@ -74,20 +74,4 @@
     $$("[data-sales-view]").forEach(button => button.addEventListener("click", () => salesView(button.dataset.salesView)));
     $("#sales-reset").addEventListener("click", () => { salesView("offer"); $('[data-sales-view="offer"]').focus(); });
   }
-  const diet = $("#diet-demo");
-  if (diet) {
-    const items = [{ kcal: 120, protein: 5, carbs: 20, fat: 2.2 }, { kcal: 180, protein: 20, carbs: 10, fat: 6.7 }, { kcal: 80, protein: 2, carbs: 14, fat: 1.8 }];
-    const fmt = x => x.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
-    let snapshot = null;
-    function update() {
-      const totals = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
-      $$("input", diet).forEach((input, i) => { $("output", input.closest(".demo-control")).textContent = `${input.value} g`; Object.keys(totals).forEach(k => { totals[k] += items[i][k] * +input.value / 100; }); });
-      Object.keys(totals).forEach(k => { $(`[data-nutrient="${k}"]`).textContent = fmt(totals[k]); });
-      return totals;
-    }
-    $$("input", diet).forEach(i => i.addEventListener("input", update));
-    $("#diet-save").addEventListener("click", () => { snapshot = { ...update() }; $("#diet-history").textContent = `Registro fictício salvo nesta visita: ${fmt(snapshot.kcal)} kcal. Alterações posteriores não mudam este registro.`; announce("Registro fictício salvo em memória."); });
-    $("#diet-reset").addEventListener("click", () => { $$("input", diet).forEach(i => { i.value = 100; }); snapshot = null; $("#diet-history").textContent = "Nenhum registro salvo nesta visita."; update(); });
-    update();
-  }
 })();

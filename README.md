@@ -22,7 +22,8 @@ Não é necessário Node, npm ou instalar dependências para abrir o site. Use o
 | TCC de IA e fotovoltaica | `projetos/tcc/index.html` |
 | Processos e Odoo / Amara | `projetos/odoo/index.html` |
 | Artigo e calculadora BESS | `projetos/baterias/index.html` |
-| Aplicativo de dieta | `projetos/dieta/index.html` |
+| Planejamento energético do Suriname | `projetos/suriname/index.html` |
+| Página inicial e caso Suriname | `content/home.html`, `content/suriname.html` |
 | Fonte editorial e estrutura comum das páginas | `tools/build.py` |
 | Texto autoral do artigo, sem dados do formulário | `content/artigo.md` |
 | Texto e diagramas dos dois projetos da Amara | `content/amara.html` |
@@ -66,4 +67,4 @@ Após a publicação autorizada, confira a execução do Pages e abra as cinco r
 
 Este repositório contém a apresentação sanitizada, o artigo autoral, figuras selecionadas do TCC, fontes com licenças, código novo das demonstrações, cálculos, testes e documentação. Não contém código corporativo, registros do aplicativo real, credenciais, links de edição com chave, extratos privados ou o PDF acadêmico completo.
 
-As demonstrações Odoo e dieta usam informações fictícias e são independentes dos sistemas reais. O caso do aplicativo reconhece desenvolvimento assistido por IA. [Fontes e direitos dos ativos](assets/FONTES-E-REFERENCIAS.md).
+A demonstração Odoo usa informações fictícias e funciona de forma independente dos sistemas reais. Os gráficos do Suriname apresentam resultados preliminares da revisão de 29/11/2026, com as premissas descritas no caso. A antiga rota de dieta redireciona para o Suriname. [Fontes e direitos dos ativos](assets/FONTES-E-REFERENCIAS.md).

@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = ['', 'projetos/tcc/', 'projetos/odoo/', 'projetos/baterias/', 'projetos/dieta/']
+ROUTES = ['', 'projetos/tcc/', 'projetos/odoo/', 'projetos/baterias/', 'projetos/suriname/']
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
@@ -51,13 +51,14 @@ def main():
           for route in ROUTES:
             for width in (320,390,768,1280,1440):
               page.set_viewport_size({'width':width,'height':1000})
-              response=page.goto(base+'/'+route)
+              response=page.goto(base+'/'+route, wait_until='domcontentloaded')
               page.wait_for_function('document.fonts.status === "loaded"')
               label=f'{route or "/"} {theme} {width}'
               check('Rota '+label,response.status==200 and page.locator('h1').count()==1)
               check('Sem overflow '+label,page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'))
               check('Tema '+label,page.locator('html').get_attribute('data-theme')==theme)
-              check('Imagens '+label,page.evaluate('[...document.images].filter(i=>i.getAttribute("src")).every(i=>i.complete && i.naturalWidth>0)'))
+              images_loaded=page.evaluate('async () => { const images=[...document.images].filter(i=>i.getAttribute("src")); images.forEach(i=>i.loading="eager"); return (await Promise.all(images.map(i=>i.decode().then(()=>true,()=>false)))).every(Boolean); }')
+              check('Imagens '+label,images_loaded)
               if route=='projetos/baterias/':
                 check('Painéis internos '+label,page.evaluate('[...document.querySelectorAll(".calculator-form,.calculator-results,.field-grid,.result-cards,.ratio-control")].every(e=>e.scrollWidth<=e.clientWidth+1)'))
                 check('Controles não cortados '+label,page.evaluate('(()=>{const r=document.querySelector("#calculator").getBoundingClientRect();return [...document.querySelectorAll("#calculator input,#calculator select,.result-card")].filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().right<=r.right+1)})()'))
@@ -115,11 +116,6 @@ def main():
         check('Reset comercial restaura visão e foco',page.locator('[data-sales-panel="offer"]').is_visible() and page.evaluate('document.activeElement.dataset.salesView')=='offer')
         page.keyboard.press('Tab');page.keyboard.press('Enter')
         check('Detalhamento funciona por teclado',page.locator('[data-sales-panel="items"]').is_visible())
-        page.goto(base+'/projetos/dieta/');page.click('#diet-save');snapshot=page.locator('#diet-history').inner_text()
-        page.locator('#diet-0').evaluate('(e)=>{e.value="200";e.dispatchEvent(new Event("input",{bubbles:true}))}')
-        check('Dieta calcula proporcionalmente',page.locator('[data-nutrient="kcal"]').inner_text()=='500')
-        check('Snapshot mantém registro',page.locator('#diet-history').inner_text()==snapshot and '380' in snapshot)
-        page.click('#diet-reset');check('Dieta reset',page.locator('[data-nutrient="kcal"]').inner_text()=='380' and 'Nenhum' in page.locator('#diet-history').inner_text())
         page.goto(base+'/projetos/tcc/');page.click('[data-figure="cubo"]')
         check('TCC alterna figura',page.locator('[data-figure-panel="cubo"]').is_visible() and not page.locator('[data-figure-panel="curvas"]').is_visible())
         page.click('[data-zoom="Cubo de configurações"]');check('Zoom abre diálogo',page.locator('dialog').is_visible())
@@ -131,11 +127,9 @@ def main():
         page.keyboard.press('Shift+Tab');check('Menu contém foco',page.evaluate('document.querySelector(".sidebar").contains(document.activeElement)'))
         page.keyboard.press('Escape');check('Escape fecha menu e restaura foco',page.locator('#menu-toggle').get_attribute('aria-expanded')=='false' and page.evaluate('document.activeElement.id')=='menu-toggle')
         page.locator('.mobile-header [data-theme-toggle]').click();theme=page.locator('html').get_attribute('data-theme')
-        page.goto(base+'/projetos/dieta/');check('Tema persiste entre páginas',page.locator('html').get_attribute('data-theme')==theme)
+        page.goto(base+'/projetos/suriname/');check('Tema persiste entre páginas',page.locator('html').get_attribute('data-theme')==theme)
         page.goto(base+'/previa/projetos/baterias/');check('Subpasta carrega calculadora','4.128,32' in page.locator('#result-annual').inner_text())
         page.reload();check('Recarga direta funciona',page.locator('#calculator').is_visible())
-        page.goto(base+'/assets/images/compartilhar.svg');page.set_viewport_size({'width':1200,'height':630})
-        page.screenshot(path=str(ROOT/'assets/images/compartilhar.png'))
         check('Sem erros JavaScript',not errors,repr(errors));check('Sem chamadas externas do aplicativo',not unexpected,repr(sorted(set(unexpected))))
         nojs=browser.new_context(java_script_enabled=False,viewport={'width':390,'height':844});nj=nojs.new_page()
         for route in ROUTES:

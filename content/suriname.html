@@ -1,0 +1,37 @@
+<header class="project-hero">
+  <div class="breadcrumbs"><a href="@ROOT@">Início</a> / Planejamento energético</div>
+  <p class="eyebrow">SisolSuriname · pesquisa em desenvolvimento</p>
+  <h1>Expansão da geração e armazenamento no Suriname.</h1>
+  <p class="lead">Modelagem de mínimo custo para comparar renováveis, baterias e interligações entre três sistemas elétricos, com restrição de emissões e horizonte de 2025 a 2035.</p>
+  <dl class="project-meta"><div><dt>Ferramentas</dt><dd>OSeMOSYS · MUIO · Python · Excel</dd></div><div><dt>Atuação</dt><dd>Modelagem, tratamento de dados e análise de cenários</dd></div><div><dt>Artigo</dt><dd>Em processo de submissão</dd></div></dl>
+</header>
+<!-- CASE -->
+<section class="case-section" id="modelo">
+  <h2>Decisões de investimento sob restrições operacionais.</h2>
+  <p>O modelo escolhe capacidades de geração, armazenamento e transmissão para atender à demanda ao menor custo total descontado. Compara um sistema central e dois isolados, representados de forma agregada, considerando balanço de energia, disponibilidade das fontes, perdas, investimento, operação e limite de CO₂.</p>
+  <div class="stats"><div class="stat"><strong>2025–2035</strong><span>horizonte de planejamento</span></div><div class="stat"><strong>48</strong><span>fatias temporais por ano</span></div><div class="stat"><strong>5</strong><span>cenários comparados</span></div></div>
+  <div class="energy-topology" role="img" aria-label="Esquema agregado do estudo, com geração no sistema central, dois sistemas isolados com geração e armazenamento locais, e interligações candidatas entre o central e os isolados."><div><small>Geração central</small><strong>Hidro · térmica<br>Solar · eólica</strong></div><div class="energy-bus"><small>Sistema central</small><strong>Balanço de energia</strong><span>Interligações candidatas ↓</span></div><div class="energy-islands"><div><small>Sistema isolado 1</small><strong>Geração local + bateria</strong></div><div><small>Sistema isolado 2</small><strong>Geração local + bateria</strong></div></div></div>
+  <p class="figure-caption">Representação conceitual dos três sistemas do exercício. As conexões representam alternativas de investimento do modelo.</p>
+</section>
+<section class="case-section" id="metodo">
+  <h2>Das séries de entrada à comparação de alternativas.</h2>
+  <div class="technical-deliverables"><div><h3>Parametrização</h3><p>Organização das séries de demanda, custos, eficiências e capacidades. Conferência das conversões entre GW, MW, TJ e MWh e dos custos em milhões de reais.</p></div><div><h3>Perfis renováveis</h3><p>Preparação dos perfis horários e sazonais de disponibilidade. A revisão usa 24 horas em duas estações representativas, com ponderação anual das 48 fatias.</p></div><div><h3>Cenários e emissões</h3><p>Comparação de BAU, caso restrito sem flexibilidade, baterias, linhas e combinação das duas alternativas. A meta em 2035 reduz 40% das emissões frente ao BAU do mesmo ano e demanda.</p></div><div><h3>Conferência dos resultados</h3><p>Análise de viabilidade, capacidades instaladas, balanços energéticos e ciclos de armazenamento. Organização de gráficos para discutir custo, emissões e composição da expansão.</p></div></div>
+  <figure class="academic-figure"><img src="@ROOT@assets/images/suriname-perfis.png" alt="Perfis horários de solar, eólica e hidro nas estações chuva e seca. Médias anuais de 15,5%, 21% e 49,41%, respectivamente." loading="lazy"><button class="button small" data-zoom="Perfis de geração do modelo">Ampliar figura</button></figure>
+  <p class="figure-caption">Perfis aplicados na revisão de 29/11/2026. A indisponibilidade eólica entre 07h e 09h é uma hipótese de sensibilidade. A hidro conserva os 200 MW do exercício.</p>
+</section>
+<section class="case-section" id="resultados">
+  <p class="eyebrow">Resultados preliminares · revisão de 29/11/2026</p>
+  <h2>Armazenamento e transmissão alteram a solução de expansão.</h2>
+  <figure class="academic-figure"><img src="@ROOT@assets/images/suriname-resultados.png" alt="Comparação dos cenários. Custos de 9,696 a 9,921 bilhões de reais em valor presente. As alternativas com teto emitem 395,9 mil toneladas de CO₂ em 2035, ante 659,8 mil no BAU. Baterias e combinado escolhem a mesma solução." loading="lazy"><button class="button small" data-zoom="Custo, emissões e expansão por cenário">Ampliar figura</button></figure>
+  <div class="technical-deliverables"><div><h3>Flexibilidade para atender à demanda</h3><p>Com teto de emissões, o caso sem linhas e sem baterias é inviável. Os cenários que permitem pelo menos uma dessas alternativas encontram solução.</p></div><div><h3>Baterias selecionadas nos isolados</h3><p>O cenário combinado escolhe 534,4 MWh úteis de baterias, 634,6 MW solares e 379,5 MW eólicos em 2035. Nas premissas desta rodada, nenhuma interligação candidata é construída.</p></div></div>
+  <p>O custo descontado do combinado é de R$ 9,750 bilhões, cerca de 0,55% acima do BAU. O cenário com linhas e sem baterias alcança R$ 9,921 bilhões. A comparação mostra a sensibilidade da decisão aos custos e aos recursos de flexibilidade disponíveis.</p>
+  <details class="amara-technical"><summary>Premissas e interpretação dos resultados</summary><div class="amara-technical-body"><p>Os custos cobrem o horizonte de 2025–2035 em valor presente. Emissões, capacidades e armazenamento se referem a 2035. BAU significa cenário de referência sem teto de emissões.</p><p>Esta rodada conserva a demanda e o sistema agregado do exercício acadêmico. A conciliação com o plano elétrico da EAS, a frota real e a operação hidrelétrica integra a revisão para o artigo. Os valores são resultados condicionados às premissas desta versão.</p></div></details>
+</section>
+<section class="case-section" id="artigo">
+  <h2>Artigo em processo de submissão.</h2>
+  <p>Estou desenvolvendo o estudo para submissão de um artigo sobre planejamento energético no Suriname, aprofundando a comparação entre expansão renovável, armazenamento e interligações. A revisão inclui atualização das fontes, calibração dos parâmetros e discussão da sensibilidade dos resultados.</p>
+  <h3>Base documental</h3><p>O caso reúne as planilhas de entrada, o esquema do sistema, a apresentação acadêmica e o caderno de revisão do estudo. Os gráficos acima são do próprio projeto.</p>
+  <ul class="source-list"><li><a href="https://eas.sr/wp-content/uploads/2025/05/2.-Vol-II-Technical-Plan-Suriname-ESP-250520.pdf">Electricity Sector Plan do Suriname · EAS, volume II</a></li><li><a href="https://unfccc.int/node/654226">NDC 3.0 do Suriname · registro UNFCCC</a></li><li><a href="https://www.osemosys.org/">OSeMOSYS · framework de modelagem energética</a></li></ul>
+</section>
+<dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title"><header><h3 id="image-title">Figura do projeto</h3><button class="button small" autofocus>Fechar</button></header><img alt=""></dialog>
+<a class="next-project" href="@ROOT@projetos/tcc/"><span><small>Próximo projeto</small><strong>Classificação de condições de módulos fotovoltaicos</strong></span><span aria-hidden="true">↗</span></a>

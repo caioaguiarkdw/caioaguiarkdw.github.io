@@ -23,4 +23,6 @@ DM Sans e Space Grotesk são as famílias utilizadas. Arquivos locais e licença
 
 Os ícones de Excel e SharePoint vêm da [biblioteca de ícones de produto da Microsoft](https://developer.microsoft.com/en-us/fluentui#/styles/web/m365-product-icons#product-icon-library). O ícone do Power Automate vem da [coleção oficial do Power Platform](https://learn.microsoft.com/en-us/power-platform/guidance/icons). O símbolo do Zendesk segue a imagem de referência enviada por Caio e usa o arquivo vetorial do [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/zendesk.svg). Esses ícones identificam as ferramentas no diagrama histórico.
 
+Os gráficos `suriname-custos.png`, `suriname-perfis.png` e `suriname-resultados.png` vêm da revisão de 29/11/2026 do estudo SisolSuriname, no acervo de Caio. O caso usa o resumo de resultados e o caderno de revisão do artigo. Os resultados são preliminares, condicionados à demanda e à representação agregada do exercício. O status de artigo em processo de submissão foi informado por Caio em 30/11/2026.
+
 Os direitos dos textos e figuras permanecem com seus respectivos autores. A disponibilização neste portfólio não representa concessão de licença geral sobre materiais corporativos ou acadêmicos não incluídos.

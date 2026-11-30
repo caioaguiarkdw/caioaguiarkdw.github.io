@@ -653,6 +653,49 @@ html:not(.js) #sales-reset { display: none; }
 .amara-glyph--logic { background: #71409a; }
 .amara-glyph--app { border: 1px solid var(--line); background: var(--surface-2); }
 .amara-glyph--zendesk { background: #e8efeb; }
+.energy-hero { padding: 64px 0 54px; }
+.energy-hero h1 { margin-top: 18px; font-size: clamp(36px, 4.8vw, 66px); max-width: 1000px; }
+.energy-hero .hero-lead { max-width: 830px; }
+.technical-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.technical-project { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); transition: border-color .2s; }
+.technical-project:hover { border-color: var(--lime); }
+.project-preview { height: 205px; background: #fff; display: grid; place-items: center; padding: 18px; border-bottom: 1px solid var(--line); overflow: hidden; }
+.project-preview > img { width: 100%; height: 100%; object-fit: contain; }
+.project-copy { padding: 25px; display: flex; flex: 1; flex-direction: column; align-items: start; }
+.project-copy h3 { font-size: 25px; font-weight: 500; margin: 12px 0; }
+.project-copy > p:not(.eyebrow) { font-size: 14px; color: var(--muted); }
+.project-facts { width: 100%; margin: 22px 0; font-size: 12px; }
+.project-facts > div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.project-facts dt { color: var(--muted); }
+.project-open { margin-top: auto; color: var(--lime); font-size: 12px; font-weight: 600; }
+.tariff-preview { grid-template-columns: 1fr auto 1fr; gap: 10px; background: var(--surface-2); text-align: center; }
+.tariff-preview div { min-width: 0; }
+.tariff-preview span, .tariff-preview small { display: block; font-size: 12px; color: var(--muted); }
+.tariff-preview strong { display: block; color: var(--lime); font: 500 clamp(20px, 2.6vw, 36px)/1.5 "Space Grotesk", sans-serif; }
+.tariff-preview p { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+.automation-preview { display: flex; justify-content: space-evenly; gap: 8px; background: #e8efeb; color: #203832; }
+.automation-preview div { display: grid; justify-items: center; gap: 12px; text-align: center; font-size: 11px; }
+.automation-preview img { height: 40px; width: 40px; object-fit: contain; }
+.technical-deliverables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 28px 0; }
+.technical-deliverables > div { border-top: 2px solid var(--line); padding-top: 18px; }
+.technical-deliverables h3 { font-size: 19px; margin-bottom: 12px; }
+.technical-deliverables p { font-size: 14px; color: var(--muted); }
+.energy-topology { display: grid; gap: 14px; margin-top: 32px; text-align: center; }
+.energy-topology > div:first-child, .energy-bus, .energy-islands > div { border: 1px solid var(--line); background: var(--surface); padding: 18px; border-radius: 6px; }
+.energy-topology small, .energy-topology strong, .energy-topology span { display: block; }
+.energy-topology small { color: var(--muted); font-size: 11px; }
+.energy-bus { border-color: var(--lime); }
+.energy-bus span { color: var(--lime); font-size: 12px; margin-top: 8px; }
+.energy-islands { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 1050px) and (min-width: 801px), (max-width: 600px) {
+  .technical-projects { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .technical-deliverables { grid-template-columns: minmax(0, 1fr); }
+  .energy-hero h1 { font-size: clamp(32px, 8.5vw, 48px); }
+  .project-copy { padding: 20px; }
+  .energy-islands { grid-template-columns: minmax(0, 1fr); }
+}
 .amara-glyph img { width: 26px; height: 26px; object-fit: contain; }
 .amara-glyph svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .amara-nodes small, .amara-nodes strong, .amara-tree span { display: block; }
