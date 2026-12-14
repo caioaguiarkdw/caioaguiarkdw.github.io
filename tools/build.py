@@ -3,6 +3,7 @@ from pathlib import Path
 import html
 import re
 import json
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = [('suriname', 'Planejamento energético'), ('tcc', 'IA e fotovoltaica'), ('baterias', 'Armazenamento e tarifas'), ('odoo', 'Automação e compras')]
@@ -18,6 +19,12 @@ def page(slug, title, description, body, index=()):
     theme = '<button class="theme-button" data-theme-toggle type="button"><span>Tema claro</span><b aria-hidden="true">◐</b></button>'
     meta_title = f'{title} | Caio Aguiar' if slug else 'Caio Aguiar | Planejamento energético e dados'
     content = body.replace('@ROOT@', prefix)
+    battery_assets = ''
+    if slug == 'baterias':
+        def versioned(asset):
+            digest = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
+            return prefix + asset + '?v=' + digest
+        battery_assets = f'<link rel="stylesheet" href="{versioned("assets/batteries.css")}"><script src="{versioned("assets/bess.js")}" defer></script><script src="{versioned("assets/calculator.js")}" defer></script>'
     if index:
         links = ''.join(f'<a href="#{key}">{label}</a>' for key, label in index)
         intro, sections = content.split('<!-- CASE -->')
@@ -34,7 +41,7 @@ def page(slug, title, description, body, index=()):
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
 <script src="{prefix}assets/theme.js"></script><link rel="stylesheet" href="{prefix}assets/site.css">
 <script src="{prefix}assets/site.js" defer></script>
-{f'<link rel="stylesheet" href="{prefix}assets/batteries.css"><script src="{prefix}assets/bess.js" defer></script><script src="{prefix}assets/calculator.js" defer></script>' if slug == 'baterias' else ''}
+{battery_assets}
 </head><body><a class="skip-link" href="#main">Ir para o conteúdo</a>
 <div class="mobile-header"><a class="brand" href="{prefix}" aria-label="Caio Aguiar, início"><span class="brand-mark">CA.</span><strong>Caio Aguiar</strong></a><div class="mobile-actions">{theme}<button id="menu-toggle" class="icon-button" aria-controls="navigation" aria-expanded="false" aria-label="Abrir navegação">☰</button></div></div>
 <div class="site-shell"><aside id="navigation" class="sidebar"><a class="brand" href="{prefix}"><span class="brand-mark">CA.</span><span><strong>Caio Aguiar</strong><small>ENERGIA · DADOS · PROCESSOS</small></span></a>
