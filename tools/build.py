@@ -2,6 +2,7 @@
 from pathlib import Path
 import html
 import re
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = [('suriname', 'Planejamento energético'), ('tcc', 'IA e fotovoltaica'), ('baterias', 'Armazenamento e tarifas'), ('odoo', 'Automação e compras')]
@@ -33,7 +34,7 @@ def page(slug, title, description, body, index=()):
 <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
 <script src="{prefix}assets/theme.js"></script><link rel="stylesheet" href="{prefix}assets/site.css">
 <script src="{prefix}assets/site.js" defer></script>
-{f'<script src="{prefix}assets/bess.js" defer></script><script src="{prefix}assets/calculator.js" defer></script>' if slug == 'baterias' else ''}
+{f'<link rel="stylesheet" href="{prefix}assets/batteries.css"><script src="{prefix}assets/bess.js" defer></script><script src="{prefix}assets/calculator.js" defer></script>' if slug == 'baterias' else ''}
 </head><body><a class="skip-link" href="#main">Ir para o conteúdo</a>
 <div class="mobile-header"><a class="brand" href="{prefix}" aria-label="Caio Aguiar, início"><span class="brand-mark">CA.</span><strong>Caio Aguiar</strong></a><div class="mobile-actions">{theme}<button id="menu-toggle" class="icon-button" aria-controls="navigation" aria-expanded="false" aria-label="Abrir navegação">☰</button></div></div>
 <div class="site-shell"><aside id="navigation" class="sidebar"><a class="brand" href="{prefix}"><span class="brand-mark">CA.</span><span><strong>Caio Aguiar</strong><small>ENERGIA · DADOS · PROCESSOS</small></span></a>
@@ -71,24 +72,34 @@ def article_html():
     source = (ROOT / 'content/artigo.md').read_text(encoding='utf-8')
     main, refs = source.split('## Referências', 1)
     parts = []
+    data = json.loads((ROOT / 'content/baterias-cenarios.json').read_text(encoding='utf-8'))
+    def br(value, digits=2):
+        return f'{value:,.{digits}f}'.replace(',', '_').replace('.', ',').replace('_', '.')
     for paragraph in main.strip().split('\n\n'):
         if paragraph.startswith('# '): continue
+        if paragraph.strip() == 'Caio dos Reis Aguiar': continue
+        if paragraph.startswith('## '):
+            parts.append('<h3>'+html.escape(paragraph[3:])+'</h3>')
+            continue
         if paragraph.strip() == '<tabela>':
-            parts.append('''<div class="table-scroll" tabindex="0" role="region" aria-label="Cenários históricos do artigo"><table><caption>Cenários históricos do artigo, sem custos adicionais</caption><thead><tr><th scope="col">Referência</th><th scope="col">Barata / ponta (R$/kWh)</th><th scope="col">Mínima/ponta</th><th scope="col">Economia/ano</th><th scope="col">Retorno simples</th></tr></thead><tbody><tr><th scope="row">Copel após julho/2026</th><td>0,60506 / 1,24628</td><td>48,5%</td><td>R$ 1.157</td><td>17,3 anos</td></tr><tr><th scope="row">Energisa Paraíba</th><td>0,30 / 1,44</td><td>20,8%</td><td>R$ 2.231</td><td>9,0 anos</td></tr><tr><th scope="row">Energisa Sul-Sudeste</th><td>0,37 / 1,90</td><td>19,5%</td><td>R$ 3.002</td><td>6,7 anos</td></tr><tr><th scope="row">Energisa Tocantins</th><td>0,38 / 2,47</td><td>15,4%</td><td>R$ 4.128</td><td>4,8 anos</td></tr></tbody></table></div>''')
+            rows = ''.join('<tr><th scope="row">'+html.escape(s['label'])+'</th><td>'+br(s['low'],5)+' / '+br(s['high'],5)+'</td><td>'+br(s['margin'],3)+'</td><td>R$ '+br(s['daily'])+'</td><td>'+br(s['payback'],2)+' anos</td></tr>' for s in data['scenarios'])
+            parts.append('<div class="table-scroll" tabindex="0" role="region" aria-label="Cenários de tarifas com ponto médio fixo"><table><caption>Investimento hipotético de R$ 20 mil, 8 kWh úteis, 252 usos/ano e eficiência de 90%. Copel é referência experimental. As demais linhas são hipóteses, com média fixa e recarga não negativa.</caption><thead><tr><th scope="col">Cenário</th><th scope="col">Recarga / pico (R$/kWh)</th><th scope="col">Margem após perdas (R$/kWh)</th><th scope="col">Economia/uso</th><th scope="col">Retorno simples</th></tr></thead><tbody>'+rows+'</tbody></table></div>')
         else:
             text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html.escape(paragraph))
             parts.append('<p>'+text+'</p>')
     links = []
     for block in refs.strip().split('\n\n'):
-        label, url = block.rsplit('\n', 1)
-        links.append(f'<li><a href="{html.escape(url)}">{html.escape(label)}</a></li>')
+        match = re.search(r'https://\S+', block)
+        if not match: continue
+        url = match.group(0)
+        label = block[:match.start()].strip().rstrip(':')
+        links.append(f'<li><a href="{html.escape(url,quote=True)}">{html.escape(label)}</a></li>')
     return ''.join(parts)+'<h3>Fontes do artigo</h3><ul class="source-list">'+''.join(links)+'</ul>'
 
-batteries = hero('Armazenamento e tarifas', 'Análise técnico-econômica de baterias.', 'Modelo de arbitragem tarifária para consumo próprio, com eficiência, degradação, investimento e custos operacionais. Calculadora de fluxo de caixa, valor presente líquido e recuperação do investimento.', 'Modelagem financeira, cálculos e artigo autoral', 'Estudo independente para o portfólio', 'Calculadora interativa e cenários reproduzíveis')
-batteries += section('mecanismo', '01 / Mecanismo', 'Comprar no horário barato. Evitar consumo da rede na ponta.', '<p>Um sistema de armazenamento de energia em baterias, ou BESS, pode carregar pela rede e atender parte do consumo em um horário mais caro. A economia depende dos preços absolutos, das perdas no ciclo e da energia efetivamente usada.</p><div class="callout"><strong>A unidade da conta é o kWh útil entregue</strong><p>Para entregar 8 kWh com eficiência de 90%, a recarga exige cerca de 8,89 kWh. Capacidade útil em corrente alternada já representa a energia disponível para o consumo, depois dos limites de uso da bateria.</p></div>')
-batteries += section('calculadora', '02 / Ferramenta exploratória', 'Teste as condições da arbitragem tarifária.', '''<p>Escolha uma referência histórica ou ajuste suas próprias premissas. O resultado trata apenas a diferença energética para consumo próprio. Não inclui venda à rede, créditos solares, demanda, tributos adicionais, parcelas fixas, financiamento ou comparação completa de modalidades tarifárias.</p><div id="calculator" class="calculator"><div class="panel-head"><strong>Calculadora BESS</strong><span>CENÁRIO EXPLORATÓRIO</span></div><div class="calculator-grid"><form class="calculator-form" id="bess-form" novalidate><div class="scenario-select"><label for="scenario">Ponto de partida</label><select id="scenario"><option value="custom">Cenário personalizado</option></select><p class="help">Referências históricas. Investimento hipotético, sem compromisso de vigência tarifária.</p></div><div id="essential-fields" class="field-grid"></div><div class="ratio-control"><label for="ratio-number">Fora de ponta custa <strong><output id="ratio-label">15,385</output>% da ponta</strong></label><div class="input-unit"><input id="ratio-number" type="number" min="0" max="200000000" step="any" aria-label="Fora de ponta como porcentagem da ponta"><span>%</span></div><label class="sr-only" for="ratio-range">Ajustar relação fora de ponta / ponta</label><input id="ratio-range" type="range" min="0" max="200" step="any"><p class="help">Altera a tarifa fora de ponta, mantendo a tarifa de ponta. A escala do controle acompanha relações acima de 200%.</p></div><details><summary>Premissas avançadas</summary><div id="advanced-fields" class="field-grid"></div></details><p class="form-error" id="form-error" role="alert" hidden></p></form><div class="calculator-results" id="calculator-results" aria-live="polite"></div></div><noscript><p class="no-script">Ative JavaScript para usar a calculadora. A fórmula, os cenários históricos e o artigo continuam disponíveis abaixo.</p></noscript></div><p class="figure-caption">Nenhum valor é enviado a um servidor. Links compartilháveis carregam somente as premissas numéricas deste simulador.</p>''')
-batteries += section('metodologia', '03 / Hipóteses e cálculo', 'Uma conta que pode ser conferida.', '<p><strong>Margem por kWh útil = tarifa de ponta − tarifa fora de ponta ÷ eficiência.</strong> A eficiência entra como fração, por exemplo 0,90. A energia diária deslocada é o menor valor entre consumo informado e capacidade útil disponível no ano.</p><p>A capacidade disponível no ano <em>t</em> é a capacidade inicial multiplicada por (1 − degradação)<sup>t−1</sup>. O fluxo anual é a energia diária deslocada × dias × margem, menos operação e manutenção. O primeiro ano usa a capacidade inicial integral.</p><p>O investimento entra uma única vez, no ano zero. O valor presente líquido, ou VPL, desconta cada fluxo ao fim do ano pela taxa real informada. Preços e custos são constantes em reais, sem inflação embutida, substituição ou valor residual.</p><p>O retorno simples de referência divide o investimento pelo fluxo operacional do primeiro ano e o mantém constante. A recuperação modelada usa os fluxos de todos os anos, incorporando degradação e manutenção. A fração do ano é uma interpolação linear indicativa. Recuperação descontada usa os fluxos descontados. A tabela mostra os fechamentos anuais.</p><p>A vida útil é uma hipótese do horizonte, separada de qualquer garantia contratual. O modelo pressupõe potência e tempo de carga e descarga suficientes. O dimensionamento real precisa verificar essas condições e o consumo disponível na ponta.</p>')
-batteries += section('artigo', '04 / Artigo autoral', 'O mercado que o solar preparou para as baterias', '<div class="article-meta">Caio dos Reis Aguiar · Texto elaborado para a EnergyC · 16 de novembro de 2026</div><div class="callout blue"><strong>Contexto de leitura</strong><p>Trabalho independente apresentado neste portfólio, sem afirmar publicação ou aprovação pela EnergyC. Na consulta de 16/11/2026, ANEEL ainda apresentava a Tarifa Hora Certa como proposta técnica. A tabela Copel foi confirmada. Os preços Energisa são referências históricas do acervo, sem confirmação de vigência atual.</p></div><div class="prose">'+article_html()+'</div>')
+batteries = hero('Armazenamento e tarifas', 'Do preço da energia ao retorno da bateria.', 'Simulador de arbitragem tarifária para consumo próprio. Capacidade, consumo e investimento, com tarifas que se afastam preservando o ponto médio. Dados-base, limites físicos e cálculos explícitos.', 'Modelo, programação e artigo autoral', 'Estudo independente e didático', 'Simulação reproduzível e análise de sensibilidade')
+batteries = batteries.replace('<header class="project-hero">','<header class="project-hero" id="contexto">',1)
+batteries += section('simulador', 'Simulador de tarifas e baterias', 'Rede, bateria e casa.', '<p>Explore a capacidade útil do conjunto e o consumo da casa no horário de ponta. Os preços são hipóteses de sensibilidade, não uma tarifa futura garantida. Frequência de uso e vida útil permanecem nos dados-base.</p><noscript><p>Ative JavaScript para usar os controles. As hipóteses, fórmulas e o artigo continuam disponíveis abaixo.</p></noscript>'+(ROOT/'content/baterias.html').read_text(encoding='utf-8'))
+batteries += section('artigo', 'Artigo autoral', 'Tarifas horárias e baterias: o próximo mercado de energia para o consumidor', '<div class="article-meta">Caio dos Reis Aguiar · Revisão de 13/12/2026 · Preparado para reenvio à EnergyC</div><p class="figure-caption">Texto autoral em revisão. A presença no portfólio não implica aprovação ou publicação pela EnergyC. A referência Copel é experimental. As outras linhas da tabela são hipóteses com média fixa, não ofertas tarifárias.</p><div class="prose">'+article_html()+'</div>')
 batteries += next_project('odoo', 'Automação comercial e integração de compras')
 
 def build():
@@ -97,7 +108,7 @@ def build():
         ('suriname','Planejamento energético','Modelagem de expansão elétrica no Suriname em OSeMOSYS/MUIO. Cenários de renováveis, armazenamento e transmissão. Artigo em processo de submissão.',suriname,[('modelo','Modelo'),('metodo','Método'),('resultados','Resultados'),('artigo','Artigo')]),
         ('tcc','IA e fotovoltaica','Pesquisa sobre classificação de condições de operação de módulos solares, com dados experimentais e validação agrupada.',tcc,[('problema','Problema'),('metodo','Método'),('figuras','Figuras'),('resultados','Resultados')]),
         ('odoo','Automação e compras','Automação comercial com Power Automate e Zendesk e desenvolvimento de módulo Python de compras no Odoo, na equipe Wind da Amara NZero.',odoo,[('contexto','Contexto'),('power-automate','Power Automate / Zendesk'),('odoo','Odoo / Python'),('fluxo','Fluxo interativo'),('entregas','Entregas e continuidade')]),
-        ('baterias','Tarifas e baterias','Calculadora exploratória de arbitragem tarifária e artigo autoral sobre o mercado de armazenamento de energia.',batteries,[('mecanismo','Mecanismo'),('calculadora','Calculadora'),('metodologia','Metodologia'),('artigo','Artigo e fontes')]),
+        ('baterias','Tarifas e baterias','Simulador de tarifas e baterias, com média tarifária fixa, capacidade útil e limites físicos. Artigo autoral sobre armazenamento.',batteries,[('simulador','Simulador'),('metodologia','Modelo e limites'),('artigo','Artigo e fontes')]),
     ]
     for slug, title, desc, content, index in cases:
         folder = ROOT / 'projetos' / slug

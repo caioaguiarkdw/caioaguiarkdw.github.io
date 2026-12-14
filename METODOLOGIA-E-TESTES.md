@@ -12,44 +12,44 @@ O material do Miro não foi incorporado como captura ou exportação ao site. Fo
 
 O aplicativo real usa React/TypeScript/Vinext, Cloudflare Workers e D1. O caso descreve regras, snapshots, revisões e rascunho. A demonstração pública funciona em memória e não acessa a aplicação real. As quantidades e referências são fictícias, sem recomendação nutricional.
 
-## Modelo BESS
+## Simulador de tarifas e baterias — revisão de dezembro
 
-O cenário é arbitragem tarifária para consumo próprio, carregando pela rede. Todos os valores monetários são reais e constantes. A capacidade é útil entregue em corrente alternada. Não se aplica novamente profundidade de descarga.
+Arbitragem para consumo próprio, carregando pela rede. Quatro controles: investimento, capacidade útil disponível na saída CA, consumo da casa na ponta e diferença entre os dois preços. Frequência, vida útil e eficiência ficam nos dados-base, sem sliders.
 
-Com eficiência `eta` como fração, tarifa de ponta `Tp` e tarifa fora de ponta `Tf`:
+Premissas fixas: 252 usos/ano, horizonte de 15 anos, eficiência de ciclo de 90%, saída de 3 kW e ponta de 3h. A média aritmética dos extremos é R$ 0,92567/kWh. Potência e janela limitam a energia entregue a 9 kWh por uso, além dos limites de capacidade e consumo.
 
 ```text
-margem = Tp - Tf / eta
-capacidade(t) = capacidadeInicial × (1 - degradação)^(t - 1)
-energiaDiária(t) = min(consumoDiário, capacidade(t))
-fluxo(t) = energiaDiária(t) × dias × margem - manutençãoAnual
-saldo(0) = -investimento
-saldo(t) = saldo(t - 1) + fluxo(t)
-VPL = -investimento + soma[fluxo(t) / (1 + taxaReal)^t]
+recarga tarifária [R$/kWh] = média [R$/kWh] - diferença [R$/kWh] / 2
+pico [R$/kWh] = média [R$/kWh] + diferença [R$/kWh] / 2
+energia entregue [kWh/uso] = min(capacidade útil [kWh], consumo [kWh/uso], potência [kW] × janela [h/uso])
+energia de recarga [kWh/uso] = energia entregue [kWh/uso] / eficiência [adimensional]
+margem [R$/kWh] = pico [R$/kWh] - recarga tarifária [R$/kWh] / eficiência
+economia anual [R$/ano] = energia entregue × margem × usos anuais
+retorno simples [anos] = investimento [R$] / economia anual positiva [R$/ano]
 ```
 
-O primeiro ano usa a capacidade inicial integral. O consumo só é reduzido pela degradação quando ultrapassa a capacidade restante. A manutenção é um custo fixo anual, inclusive em anos sem operação.
+Capacidade útil em CA já representa energia disponível ao consumo. Não se deduz novamente profundidade de descarga ou perda de descarga. O ciclo completo entra na compra necessária à recarga. O esquema rede/bateria/casa mostra essas quantidades, sem substituir o dimensionamento de equipamentos.
 
-O retorno simples de referência congela o fluxo líquido do primeiro ano. Não incorpora degradação futura. A recuperação modelada identifica a primeira passagem do saldo acumulado por zero. A recuperação descontada faz o mesmo com fluxos descontados. As frações de ano são aproximações por interpolação linear. O VPL considera pagamentos ao fim de cada ano.
+A média fixa organiza uma análise de sensibilidade. Não preserva conta média, receita da distribuidora ou média ponderada pelo consumo. Não são aceitas tarifas negativas. O percentual pico acima da recarga é apenas explicativo e fica indefinido quando a recarga é zero.
 
-Uma recuperação inicial pode ser seguida de saldo negativo quando os fluxos posteriores se tornam negativos. Por isso o resultado mostra também o saldo final e o VPL. Quando o fluxo de referência é nulo ou negativo, não se calcula retorno simples. Se não houver passagem por zero no horizonte, a recuperação é informada como ausente.
+O modelo atual não calcula VPL, degradação ou manutenção. A economia é constante. O retorno além dos 15 anos é extrapolação teórica e aparece como fora do horizonte, não recuperação dentro dele. Exclui financiamento, tributos adicionais, demanda, parcelas fixas, reposições, créditos solares e serviços à rede. A carga é média na janela, não uma série horária real. O cálculo não garante tarifação estável ou vida útil do equipamento.
 
-As tarifas absolutas são a fonte da relação percentual. O campo de relação mostra até seis casas decimais, sem arredondar os preços de origem. Ao editar a relação, a tarifa de ponta é preservada e a fora de ponta é recalculada. Os controles de faixa dos valores não inteiros usam precisão contínua, evitando deslocar preços históricos para uma grade diferente.
+## Referências de regressão atuais
 
-O modelo pressupõe potência, janela e consumo suficientes para o deslocamento diário. Não modela venda à rede, créditos solares, demanda, efeitos tributários adicionais, parcelas fixas, financiamento, substituição ou valor residual. Garantia contratual não determina vida útil ou rentabilidade. A análise de uma instalação exige comparação de fatura completa e dimensionamento físico.
+Com investimento hipotético de R$ 20 mil e entrega de 8 kWh por uso:
 
-## Referências de regressão
+| Cenário | Recarga (R$/kWh) | Pico (R$/kWh) | Retorno simples |
+| --- | ---: | ---: | ---: |
+| Copel, tabela experimental após julho/2026 | 0,60506 | 1,24628 | 17,283604 anos |
+| Hipótese de 10 anos, média fixa | 0,4070257143 | 1,4443142857 | 10 anos |
+| Hipótese de 7 anos, média fixa | 0,2056293663 | 1,6457106337 | 7 anos |
+| Limite matemático, recarga zero | 0 | 1,85134 | 5,358624 anos |
 
-Investimento de R$ 20.000, capacidade e utilização de 8 kWh úteis, 252 dias, eficiência de 90%, sem degradação, manutenção ou desconto.
+A economia anual Copel é R$ 1.157,16608. A meta de cinco anos exigiria tarifa de recarga negativa com o investimento de R$ 20 mil e é rejeitada. Mesmo com recarga gratuita, o investimento máximo para cinco anos seria R$ 18.661,5072. Esse extremo não é uma tarifa proposta.
 
-| Referência histórica | Fora de ponta | Ponta | Economia anual | Retorno simples |
-| --- | ---: | ---: | ---: | ---: |
-| Copel após julho/2026 | 0,60506 | 1,24628 | 1.157,16608 | 17,283604 anos |
-| Energisa Paraíba | 0,30 | 1,44 | 2.231,04 | 8,964429 anos |
-| Energisa Sul-Sudeste | 0,37 | 1,90 | 3.001,60 | 6,663113 anos |
-| Energisa Tocantins | 0,38 | 2,47 | 4.128,32 | 4,844586 anos |
+O piloto Copel tem horizonte de até 12 meses e inclui outras parcelas da fatura. Não é tarifa Coelba nem tabela nacional. A revisão editorial registra a aprovação da modalidade nacional em 11/12/2026 sem transformar o piloto em garantia de preços durante o investimento. O artigo permanece em revisão para reenvio à EnergyC, não publicado pela instituição.
 
-Tarifas em R$/kWh. Investimento hipotético. As referências não asseguram vigência durante o prazo calculado nem equivalência tributária entre experimentos. Na consulta de 16/11/2026, a fonte ANEEL apresentava proposta técnica, e a tabela Copel foi confirmada. A página Energisa não pôde ser revalidada, portanto seus valores são apresentados como históricos.
+Os testes atuais validam o modelo puro, 201 valores de diferença tarifária, metas, limites de consumo/potência, entradas inválidas e ausência de tarifas negativas. A interface é verificada nas cinco páginas, dois temas e cinco larguras, incluindo cópia, CSV, URLs válidas/antigas/inválidas e fallback sem JavaScript. A revisão de dezembro passou em 319 verificações no Edge com Playwright. Abaixo permanece o histórico das verificações anteriores, não a descrição do modelo atual.
 
 ## Verificação executada
 

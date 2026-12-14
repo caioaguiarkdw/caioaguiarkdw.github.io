@@ -1,55 +1,51 @@
-# O mercado que o solar preparou para as baterias
+# Tarifas horárias e baterias: o próximo mercado de energia para o consumidor
 
-A expansão da energia solar no Brasil foi impulsionada pelo barateamento dos painéis e pela possibilidade de transformar economia na conta de luz em um investimento compreensível. Isso abriu espaço para consumidores, instaladores, distribuidores e financiadores. Da venda de equipamentos aos contratos e serviços, regras de compensação e expectativa de retorno ajudaram a construir uma cadeia de negócios.
+Caio dos Reis Aguiar
 
-As baterias chegam a um setor diferente daquele encontrado pela geração solar no início dessa trajetória. Já existem empresas, profissionais e consumidores acostumados a calcular investimentos em energia. A questão é se as condições de compra e uso da eletricidade vão permitir que o armazenamento também faça sentido na conta de pequenos consumidores.
+A geração solar aproximou consumidores do investimento em energia. A queda dos custos e as regras de compensação abriram espaço para instalar equipamentos, financiar projetos e criar empresas. As baterias chegam a um mercado que já conhece essas possibilidades. A questão agora é entender quais condições permitem transformar armazenamento em economia para quem paga a conta.
 
-A proposta técnica divulgada pela Agência Nacional de Energia Elétrica (ANEEL) em 9 de novembro de 2026 aproxima essa discussão da baixa tensão. A chamada Tarifa Hora Certa prevê o enquadramento automático de cerca de 5,7 milhões de unidades consumidoras, em etapas a partir de 2028. Ainda sujeita à decisão da Diretoria, a proposta prevê uma revisão posterior dos horários e das diferenças tarifárias por distribuidora, incluindo a avaliação de períodos mais baratos nas horas de maior geração solar. É sobre o potencial dessa diferença de preços para o mercado de baterias que trataremos aqui.
+Em 11 de dezembro de 2026, a Agência Nacional de Energia Elétrica (ANEEL) aprovou a Tarifa Hora Certa, que moderniza a Tarifa Branca, oferecida desde 2018. A implantação geral pelo consumo começa em abril de 2028, com regras específicas para novos participantes da geração distribuída e novas estações comerciais de recarga. A aprovação organiza a cobrança por horário, mas não estabelece uma tabela nacional única. É nessa formação dos preços que está uma das decisões importantes para o mercado de baterias.
 
-Assim como a geração solar encontrou oportunidades em milhões de residências e estabelecimentos, as baterias passam a ser discutidas em uma escala que vai além dos grandes projetos. O universo abrangido pela proposta dá dimensão desse alcance potencial. A adesão dependerá do perfil de consumo e da economia possível em cada instalação. Para quem precisa consumir nos períodos mais caros, armazenar energia comprada em outro horário pode abrir um novo caminho de investimento.
+## Quando a diferença de preço vira investimento
 
-A ANEEL estabelece a metodologia e homologa os valores de cada concessão, com informações e estudos fornecidos pelas distribuidoras. Os preços precisam refletir os custos de energia e de atendimento pela rede. Portanto, os horários e as relações entre tarifas passam por uma definição regulatória, em vez de serem uma escolha comercial livre da distribuidora.
+Carregar uma bateria no horário mais barato e usá-la no mais caro permite substituir parte da energia comprada na ponta. Essa arbitragem para consumo próprio depende da diferença tarifária, das perdas e do consumo que realmente poderá ser atendido. Também precisa ser comparada com alternativas mais baratas, como mudar o horário de uso de equipamentos.
 
-Os sandboxes tarifários, experimentos autorizados em condições e prazos delimitados, ajudam a visualizar o que está em jogo. Nos pilotos da Energisa, a Tarifa Melhor Hora dividiu os dias úteis em quatro faixas. No Tocantins, foram divulgados R$ 0,38/kWh na faixa mais barata e R$ 2,47/kWh na mais cara. No piloto Hora Certa da Copel, a tabela publicada para depois de julho de 2026 trouxe R$ 0,60506/kWh e R$ 1,24628/kWh. São desenhos experimentais distintos, não preços nacionais da proposta de novembro.
+O custo relevante é o do sistema instalado, incluindo bateria, inversor compatível, proteções e instalação. Considere um investimento hipotético de R$ 20 mil, entrega de 8 quilowatts-hora (kWh) úteis por dia, 252 dias de operação por ano e eficiência de ciclo de 90%. São premissas para explicar a conta, não uma cotação de um equipamento específico.
 
-Para comparar o sinal, podemos usar a **razão mínima/ponta**, calculada dividindo a menor tarifa pela maior. Quanto menor o resultado, menor o preço da faixa barata em relação ao da ponta. No exemplo do Tocantins, a razão de 0,154 significa que a menor tarifa corresponde a aproximadamente 15,4% da maior.
+O piloto Hora Certa da Copel fornece uma referência experimental. Na tabela publicada para depois de julho de 2026, o consumo custa R$ 0,60506/kWh no período supereconômico, R$ 0,70693/kWh no econômico e R$ 1,24628/kWh no pico. O piloto também cobra parcelas fixa e de demanda. Seus preços não são a futura tarifa nacional nem uma oferta disponível a qualquer consumidor.
 
-A avaliação econômica combina essa razão com a diferença em reais por kWh, o custo do sistema, as perdas e a quantidade de energia que poderá substituir compras na ponta. Um exercício permite enxergar essa relação. Considere um conjunto instalado por R$ 20 mil, capaz de entregar 8 kWh úteis por dia de operação, utilizado em 252 dias por ano, com eficiência de ciclo de 90%. O investimento é uma hipótese ilustrativa, não uma cotação ou média de mercado.
+Para entregar 8 kWh, seria preciso comprar aproximadamente 8,89 kWh por causa das perdas. A recarga custaria R$ 5,38 e evitaria R$ 9,97 de consumo no pico. A economia de R$ 4,59 por uso chegaria a cerca de R$ 1.157 por ano, com retorno simples de 17,3 anos. Uma diferença pequena, depois de descontadas as perdas, dificulta recuperar rapidamente o capital.
+
+A tabela compara a referência com hipóteses que preservam o ponto médio dos preços em R$ 0,92567/kWh. A recarga cai na mesma medida em que o pico sobe. Calculei os preços que permitiriam retorno em 10 ou 7 anos e o limite com recarga a zero. São exercícios, não propostas tarifárias. A margem desconta as perdas por kWh entregue.
 
 <tabela>
 
-Fonte dos preços: páginas dos pilotos. Cálculos próprios. As edições da Energisa ocorreram entre 2024 e 2026, conforme a concessão.
+O cálculo supõe preços constantes e consumo suficiente na ponta. Não inclui financiamento, manutenção, degradação, substituições ou efeitos nas demais parcelas da conta. O piloto dura até 12 meses, portanto sua tarifa não pode ser tratada como assegurada pelo prazo de retorno.
 
-No caso do Tocantins, entregar 8 kWh exige comprar aproximadamente 8,89 kWh por causa das perdas. A recarga custaria R$ 3,38 e evitaria R$ 19,76 de consumo na ponta. A diferença de R$ 16,38 por uso resultaria em cerca de R$ 4,1 mil por ano. É essa relação que aproxima o retorno simples de cinco anos no exemplo.
+Com essa média fixa, o menor retorno seria de 5,36 anos, já no extremo de recarga gratuita. Cinco anos exigiriam custo instalado de até R$ 18,7 mil mesmo nesse limite. Mantendo os preços originais da Copel, recuperar o investimento em sete anos exigiria cerca de R$ 8,1 mil instalados. A conta depende tanto da economia por uso quanto do custo do sistema.
 
-A simulação isola a parcela de energia, mantém os preços constantes e pressupõe consumo suficiente na ponta. Não inclui financiamento, manutenção, degradação, substituições ou efeitos adicionais de tributos, demanda e parcelas fixas. Os pilotos são temporários e não asseguram esses valores durante o retorno calculado. Para avaliar uma compra, é necessário comparar a fatura completa nas alternativas disponíveis, inclusive sem bateria.
+## O papel da regulação
 
-Avaliando a atratividade para pequenos consumidores, retornos entre quatro e sete anos seriam uma referência para ampliar esse mercado. O sinal experimentado no Tocantins mostra uma possibilidade que merece atenção. O caminho seria avaliar, em cada concessão, se a sinalização de custos, combinada à redução do preço dos equipamentos, permite uma economia compatível com o investimento. Essa relação será importante para que o armazenamento possa alcançar uma adoção mais ampla, como ocorreu com a solar.
+Cabe à ANEEL definir as regras e homologar as tarifas de cada distribuidora. As distribuidoras participam dos processos tarifários e executam o faturamento. Isso não equivale a negociar livremente o preço com cada residência. O intervalo entre as faixas precisa representar os custos de atendimento do sistema, e não ser ampliado artificialmente para vender baterias.
 
-Esses prazos ganham relevância quando comparados à duração dos equipamentos. A Dyness, por exemplo, apresenta garantia de dez anos para o PowerBrick, com condições de instalação e operação e limites específicos para a retenção de capacidade. Temperatura e intensidade de uso interferem na degradação ao longo dos anos. Um retorno entre quatro e sete anos permitiria, no exemplo, recuperar o investimento dentro desse horizonte de garantia. Isso oferece uma perspectiva mais favorável do que um retorno próximo de duas décadas, embora a viabilidade ainda dependa dos custos e do desempenho reais.
+Para quem já tem painéis, o horário ganha peso na compensação. O consumo direto da geração continua reduzindo a compra da rede. O excedente injetado continua gerando créditos, mas a compensação entre períodos observa a relação das componentes de energia, preservadas as regras legais de cada unidade. Não se deve aplicar automaticamente a razão entre tarifas totais aos créditos solares. Guardar esse excedente exige comparar o benefício com o crédito que seria aproveitado sem bateria.
 
-Para quem já tem painéis solares, o cenário também poderá mudar. A proposta prevê alcançar instalações existentes conforme os critérios e o calendário de enquadramento. A energia consumida diretamente no imóvel continua reduzindo a compra da rede, enquanto o excedente injetado participa da compensação em créditos de kWh. Entre horários diferentes, a regra regulatória considera a relação do componente TE Energia, e não a razão entre as tarifas totais da tabela. Por isso, o efeito sobre a conta dependerá das tarifas, do regime de compensação e das regras finais aprovadas. Acrescentar uma bateria exigirá comparar o ganho de guardar essa energia com o crédito que seria aproveitado sem ela.
+Esse retorno ainda precisa caber na vida útil e nas condições de garantia do conjunto. Projetos com recuperação próxima de cinco a sete anos têm uma exposição diferente daqueles que dependem de quase duas décadas de economia. Nenhuma garantia comercial, isoladamente, assegura a capacidade da bateria ou a permanência da diferença tarifária durante todo esse período.
 
-A experiência da geração distribuída também deixa uma crítica para a política energética. Incentivos precisam acompanhar a evolução dos custos e do sistema. Quando a revisão demora, regras que ajudaram a formar um mercado podem manter benefícios e transferências de custos difíceis de corrigir depois. Uma transição previsível, com critérios claros de revisão, é preferível a esperar o desequilíbrio crescer para então alterar as condições de investimento. Encarecer artificialmente a ponta para viabilizar baterias tampouco seria uma boa solução.
+## O mercado que pode surgir
 
-O cenário é promissor porque já existe uma cadeia de projetos, equipamentos, financiamento e serviços. Uma tarifa horária bem desenhada pode ampliar o armazenamento e a gestão do consumo, aproveitando melhor a geração renovável. O solar mostrou que investir em energia pode fazer sentido para o consumidor. Agora, cabe à ANEEL avançar na definição de regras tarifárias claras e previsíveis, coerentes com os custos do sistema, para que o investimento em armazenamento também possa fazer sentido para o consumidor.
+Há espaço para instaladores, fabricantes, financiadores e empresas de controle de energia. A usina virtual da Austrália do Sul reúne solar e baterias residenciais coordenadas por software, com benefícios definidos pelo contrato. Esse exemplo não cria direito automático a receita por injeção no Brasil.
+
+Uma agenda de expansão deve examinar o custo instalado, a fabricação, a tributação dos equipamentos e as condições de financiamento, sem transformar incentivos em benefícios permanentes sem avaliação. Reduções tributárias são uma possibilidade de política pública, não um desconto já aprovado ou uma garantia de viabilidade. Seu efeito precisa ser calculado sobre o sistema completo e confrontado com o custo para a sociedade.
+
+O próximo acompanhamento deve estar na publicação da resolução e nas tarifas por distribuidora. Cabe à regulação esclarecer critérios, transições e revisões dos preços, e ao setor demonstrar custos e economia. Essa previsibilidade, sem prometer uma diferença tarifária congelada, pode sustentar investimentos e abrir um mercado consistente para o armazenamento.
 
 ## Referências
 
-ANEEL. Proposta técnica da Tarifa Hora Certa, 09/11/2026.
-https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/tarifa-hora-certa-proposta-preve-enquadramento-automatico-de-consumidores-que-usam-mais-de-500-kwh-mes
+ANEEL. Aprovação da Tarifa Hora Certa, 11/12/2026: https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/entenda-o-que-muda-na-sua-conta-de-energia-com-a-aprovacao-da-tarifa-hora-certa
 
-ANEEL. Perguntas frequentes sobre Tarifa Branca.
-https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-branca/perguntas-frequentes-sobre-tarifa-branca
+ANEEL. Geração própria e regras de compensação: https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/como-fica-a-tarifa-hora-certa-para-quem-tem-geracao-propria
 
-Energisa. Tarifa Melhor Hora. Preços e períodos dos experimentos.
-https://www.energisa.com.br/sobre-nos/inovacao/inovacao/tarifa-melhor-hora
+Copel. Piloto Hora Certa e preços publicados: https://www.copel.com/site/tarifa-hora-certa/
 
-Copel. Piloto Hora Certa. Tabela publicada após 01/07/2026.
-https://www.copel.com/site/tarifa-hora-certa/
-
-Dyness. Termos de garantia do PowerBrick. Exemplo de garantia contratual, que deve ser verificada para o produto e mercado da instalação.
-https://mea.dyness.com/Public/Uploads/uploadfile/files/20250716/DynessWarrantyTermsPowerBrick.pdf
-
-ANEEL. Resolução Normativa nº 1.059/2023, art. 655-G, § 5º, sobre compensação entre postos tarifários.
-https://www2.aneel.gov.br/cedoc/pubren20231059.pdf
+Governo da Austrália do Sul. Usina virtual: https://www.energymining.sa.gov.au/consumers/solar-and-batteries/south-australias-virtual-power-plant

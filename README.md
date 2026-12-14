@@ -21,7 +21,8 @@ Não é necessário Node, npm ou instalar dependências para abrir o site. Use o
 | Início | `index.html` |
 | TCC de IA e fotovoltaica | `projetos/tcc/index.html` |
 | Processos e Odoo / Amara | `projetos/odoo/index.html` |
-| Artigo e calculadora BESS | `projetos/baterias/index.html` |
+| Artigo e simulador de tarifas e baterias | `projetos/baterias/index.html` |
+| Estrutura do simulador e tabela de cenários | `content/baterias.html`, `content/baterias-cenarios.json` |
 | Planejamento energético do Suriname | `projetos/suriname/index.html` |
 | Página inicial e caso Suriname | `content/home.html`, `content/suriname.html` |
 | Fonte editorial e estrutura comum das páginas | `tools/build.py` |
@@ -30,18 +31,19 @@ Não é necessário Node, npm ou instalar dependências para abrir o site. Use o
 | Identidade visual e responsividade | `assets/site.css` |
 | Tema inicial | `assets/theme.js` |
 | Navegação e demonstrações | `assets/site.js` |
-| Modelo econômico puro e cenários históricos | `assets/bess.js` |
-| Controles, gráfico, CSV e compartilhamento | `assets/calculator.js` |
+| Modelo puro com média tarifária fixa | `assets/bess.js` |
+| Controles, esquema de energia, CSV e compartilhamento | `assets/calculator.js` |
+| Estilos do simulador integrados aos dois temas | `assets/batteries.css` |
 
 Edite a estrutura comum em `tools/build.py`, o caso Amara em `content/amara.html` e o artigo em `content/artigo.md`. Gere os HTMLs com `python -X utf8 tools/build.py` e revise o diff. Os arquivos HTML gerados são versionados: o GitHub Pages apenas os serve, sem executar Python. Não edite só o HTML gerado, pois uma geração posterior sobrescreveria essa alteração.
 
 O site funciona em sua raiz e em uma subpasta de prévia. As rotas possuem arquivos `index.html`, permitindo abertura direta e recarga sem fallback de aplicação. As fontes são locais. O site não depende de APIs, analytics ou cadastro.
 
-## Calculadora e manutenção
+## Simulador e manutenção
 
-A metodologia, os limites e a verificação estão em [METODOLOGIA-E-TESTES.md](METODOLOGIA-E-TESTES.md). Os cenários são históricos e não constituem ofertas tarifárias atuais ou recomendações de investimento.
+A metodologia, os limites e a verificação estão em [METODOLOGIA-E-TESTES.md](METODOLOGIA-E-TESTES.md). A referência Copel é experimental. As metas de retorno são hipóteses com média aritmética fixa, não ofertas tarifárias ou recomendações de investimento. A revisão de dezembro substitui o modelo avançado antigo por quatro controles e premissas fixas, sem VPL ou curva linear de saldo.
 
-Para atualizar uma referência: confirme a fonte primária, a edição, a composição dos preços e a data. Atualize o cenário em `assets/bess.js`, a referência no artigo quando pertinente, a tabela de `tools/build.py` e os valores de regressão em `tests/model-tests.js`. Recalcule de forma independente antes de ajustar a expectativa de teste. Evite comparar preços com bases tributárias diferentes como se fossem equivalentes.
+Para atualizar uma referência: confirme fonte, edição, composição dos preços e data. Atualize `assets/bess.js`, `content/baterias.html`, `content/baterias-cenarios.json` e o artigo quando pertinente. O gerador monta a tabela a partir do JSON. Recalcule de forma independente antes de ajustar os testes. Não compare preços com bases tributárias diferentes como se fossem equivalentes. A soma dos extremos é fixa nesta análise, não a receita da distribuidora.
 
 ## Verificações
 

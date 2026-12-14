@@ -1,0 +1,46 @@
+{
+  "midpoint": 0.92567,
+  "energy": 8,
+  "investment": 20000,
+  "days": 252,
+  "efficiency": 0.9,
+  "scenarios": [
+    {
+      "label": "Copel: referência experimental",
+      "low": 0.60506,
+      "high": 1.24628,
+      "margin": 0.5739911111111111,
+      "daily": 4.591928888888889,
+      "annual": 1157.16608,
+      "payback": 17.283603750293132
+    },
+    {
+      "label": "Hipótese: retorno em 10 anos",
+      "low": 0.40702571428571427,
+      "high": 1.4443142857142857,
+      "margin": 0.9920634920634921,
+      "daily": 7.936507936507937,
+      "annual": 2000.0,
+      "payback": 10.0
+    },
+    {
+      "label": "Hipótese: retorno em 7 anos",
+      "low": 0.20562936627282494,
+      "high": 1.645710633727175,
+      "margin": 1.417233560090703,
+      "daily": 11.337868480725623,
+      "annual": 2857.142857142857,
+      "payback": 7.000000000000001
+    },
+    {
+      "label": "Limite matemático: recarga zero",
+      "low": 0,
+      "high": 1.85134,
+      "margin": 1.85134,
+      "daily": 14.81072,
+      "annual": 3732.30144,
+      "payback": 5.358623980811153
+    }
+  ],
+  "five_year_max_investment": 18661.5072
+}

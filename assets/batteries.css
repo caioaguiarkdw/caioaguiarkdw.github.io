@@ -1,0 +1,65 @@
+/* The simulator shares the portfolio's typography, surfaces and theme switch. */
+.bess-simulator { --ink: var(--text); --green: var(--lime); --panel: var(--surface); --fill: var(--surface-2); --warn: var(--coral); margin: 28px 0; }
+.bess-simulator h2 { font-size: clamp(22px, 3vw, 29px); margin: 0 0 20px; }
+.bess-simulator p { margin: 10px 0 18px; }
+.bess-simulator a { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; }
+.bess-simulator .small, .bess-simulator small { font-size: 14px; color: var(--muted); }
+.bess-simulator .base { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 26px; }
+.bess-simulator .base div { background: var(--surface); min-width: 0; padding: 15px 17px; }
+.bess-simulator .base strong { display: block; font: 500 22px/1.3 "Space Grotesk",sans-serif; margin: 5px 0; }
+.bess-simulator .base span { font-size: 13px; color: var(--muted); }
+.bess-simulator .layout { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0,1.6fr); gap: 22px; align-items: start; }
+.bess-simulator .layout > *, .bess-simulator .panel { min-width: 0; }
+.bess-simulator .panel { padding: 22px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
+.bess-simulator .field { margin: 22px 0; }
+.bess-simulator .field label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 9px; }
+.bess-simulator .row { display: grid; grid-template-columns: minmax(0,1fr) 110px; gap: 14px; align-items: center; }
+.bess-simulator input { width: 100%; accent-color: var(--lime); }
+.bess-simulator input[type=number] { padding: 9px 8px; font-size: 16px; background: var(--surface-2); color: var(--text); border: 1px solid var(--control-line); border-radius: 4px; }
+.bess-simulator button { padding: 9px 13px; border: 1px solid var(--control-line); background: var(--surface); color: var(--text); border-radius: 4px; font-size: 14px; cursor: pointer; }
+.bess-simulator button:hover { border-color: var(--lime); }
+.bess-simulator button:disabled { opacity: .5; cursor: not-allowed; }
+.bess-simulator .tariffs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+.bess-simulator .tariffs div { background: var(--surface-2); border: 1px solid var(--line); padding: 12px; }
+.bess-simulator .tariffs strong { display: block; font: 500 21px/1.3 "Space Grotesk",sans-serif; margin: 6px 0; }
+.bess-simulator .note { background: var(--surface-2); border-left: 3px solid var(--lime); padding: 17px 20px; }
+.bess-simulator .warning { border-color: var(--coral); }
+.bess-simulator .warning strong { color: var(--coral); }
+.bess-simulator .block { margin-top: 24px; }
+.bess-simulator .metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.bess-simulator .metric { padding: 16px 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.bess-simulator .metric strong { display: block; font: 500 clamp(22px,2.3vw,29px)/1.3 "Space Grotesk",sans-serif; margin: 9px 0; overflow-wrap: anywhere; }
+.bess-simulator .metric span { color: var(--muted); font-size: 14px; }
+.bess-simulator .flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 24px 0; }
+.bess-simulator .node { text-align: center; border: 1px solid var(--line); padding: 16px 9px; position: relative; }
+.bess-simulator .node:not(:last-child)::after { content: '→'; position: absolute; right: -16px; top: 38px; font-size: 23px; background: var(--surface); color: var(--lime); z-index: 1; }
+.bess-simulator .node svg { width: 90px; height: 85px; margin: 0 auto 12px; fill: none; stroke: var(--lime); stroke-width: 2; }
+.bess-simulator .node strong { display: block; font-size: 14px; }
+.bess-simulator .node p { font-size: 14px; margin: 8px 0; }
+.bess-simulator .node .value { font: 500 20px/1.35 "Space Grotesk",sans-serif; }
+.bess-simulator .scroll { overflow-x: auto; max-width: 100%; }
+.bess-simulator table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bess-simulator th, .bess-simulator td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
+.bess-simulator th:last-child, .bess-simulator td:last-child { text-align: right; }
+.bess-simulator .presets, .bess-simulator .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bess-simulator details summary { font-size: 16px; cursor: pointer; font-weight: 600; }
+.bess-simulator .formula { font: 14px/1.9 Consolas,monospace; overflow-wrap: anywhere; }
+.bess-simulator #scenario-note { min-height: 20px; }
+.bess-simulator #errors { padding: 12px 0; color: var(--danger); font-weight: 600; }
+.bess-simulator textarea { width: 100%; color: var(--text); background: var(--surface); border: 1px solid var(--control-line); padding: 10px; }
+html:not(.js) .bess-simulator .layout, html:not(.js) .bess-simulator #copy-status { display: none; }
+@media(max-width:1200px) { .bess-simulator .layout { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:740px) {
+  .bess-simulator .base { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bess-simulator .base div { padding: 12px; }
+  .bess-simulator .base strong { font-size: 19px; }
+  .bess-simulator .panel { padding: 18px; }
+  .bess-simulator .metrics, .bess-simulator .flow { grid-template-columns: minmax(0,1fr); }
+  .bess-simulator .metric strong { font-size: 30px; }
+  .bess-simulator .node { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 5px 13px; text-align: left; align-items: center; }
+  .bess-simulator .node svg { grid-row: 1/6; margin: 0; width: 80px; }
+  .bess-simulator .node p { margin: 0; }
+  .bess-simulator .node:not(:last-child)::after { content:'↓'; right:calc(50% - 8px); top:auto; bottom:-22px; }
+  .bess-simulator .table-scenarios { min-width: 550px; }
+}
+@media print { .bess-simulator button, .bess-simulator input[type=range] { display: none; } .bess-simulator .layout { display: block; } .bess-simulator .panel { margin-bottom: 20px; break-inside: avoid; } }

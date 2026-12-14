@@ -1,57 +1,31 @@
-/* Modelo público de arbitragem. Valores monetários reais, fluxos ao fim do ano. */
-"use strict";
+/* Educational tariff arbitrage. Units are explicit; no equipment sizing. */
+'use strict';
 (() => {
-  const fields = {
-    investment: { label: "Investimento instalado", unit: "R$", min: 1, max: 1000000, step: 100, value: 20000 },
-    capacity: { label: "Capacidade útil entregue em CA", unit: "kWh", min: 0, max: 500, step: 0.1, value: 8 },
-    daily: { label: "Consumo diário a substituir na ponta", unit: "kWh", min: 0, max: 500, step: 0.1, value: 8 },
-    peak: { label: "Tarifa de ponta", unit: "R$/kWh", min: 0.00001, max: 20, step: 0.00001, value: 2.47 },
-    offpeak: { label: "Tarifa fora de ponta", unit: "R$/kWh", min: 0, max: 20, step: 0.00001, value: 0.38 },
-    efficiency: { label: "Eficiência do ciclo completo", unit: "%", min: 1, max: 100, step: 0.1, value: 90 },
-    days: { label: "Dias de uso por ano", unit: "dias", min: 0, max: 365, step: 1, value: 252, integer: true },
-    years: { label: "Vida útil modelada", unit: "anos", min: 1, max: 40, step: 1, value: 15, integer: true },
-    degradation: { label: "Degradação anual da capacidade", unit: "%", min: 0, max: 100, step: 0.1, value: 0 },
-    maintenance: { label: "Operação e manutenção anual", unit: "R$", min: 0, max: 100000, step: 10, value: 0 },
-    discount: { label: "Taxa real de desconto", unit: "%", min: 0, max: 100, step: 0.1, value: 0 }
-  };
-  const defaults = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.value]));
-  const scenarios = [
-    { name: "Tocantins • histórico Energisa", offpeak: 0.38, peak: 2.47 },
-    { name: "Sul-Sudeste • histórico Energisa", offpeak: 0.37, peak: 1.90 },
-    { name: "Paraíba • histórico Energisa", offpeak: 0.30, peak: 1.44 },
-    { name: "Copel • tabela após julho/2026", offpeak: 0.60506, peak: 1.24628 }
-  ];
-  function validate(input) {
-    return Object.entries(fields).flatMap(([key, f]) => {
-      const x = input[key];
-      return typeof x !== "number" || !Number.isFinite(x) || x < f.min || x > f.max || (f.integer && !Number.isInteger(x))
-        ? [`${f.label}: informe ${f.integer ? "um inteiro" : "um número"} entre ${f.min} e ${f.max} ${f.unit}.`] : [];
-    });
+  const base = Object.freeze({days:252, cyclesPerDay:1, years:15, efficiency:0.9, power:3, peakHours:3, midpoint:(0.60506+1.24628)/2});
+  const defaults = Object.freeze({investment:20000, capacity:8, demand:8, gap:1.24628-0.60506});
+  const limits = {investment:[100,1000000], capacity:[0,100], demand:[0,100], gap:[0,2*base.midpoint]};
+  function calculate(p) {
+    const errors=[];
+    for(const [key,[min,max]] of Object.entries(limits)) if(typeof p[key]!=='number'||!Number.isFinite(p[key])||p[key]<min||p[key]>max+1e-10)errors.push(key);
+    if(errors.length)return {valid:false,errors};
+    const low=Math.max(0,base.midpoint-p.gap/2), peak=base.midpoint+p.gap/2;
+    const delivered=Math.min(p.capacity,p.demand,base.power*base.peakHours);
+    const recharge=delivered/base.efficiency, margin=peak-low/base.efficiency;
+    const rechargeCost=recharge*low, avoided=delivered*peak, daily=avoided-rechargeCost, annual=daily*base.days;
+    const payback=annual>0?p.investment/annual:null;
+    const percentage=low>0?(peak/low-1)*100:null;
+    const floor=delivered>0?p.investment/(delivered*base.days*2*base.midpoint):null;
+    return {valid:true,low,peak,delivered,recharge,margin,rechargeCost,avoided,daily,annual,payback,percentage,floor,
+      remaining:Math.max(0,p.demand-delivered),averageHousePower:p.demand/base.peakHours,
+      lifetimeBalance:annual*base.years-p.investment};
   }
-  function calculate(input) {
-    const errors = validate(input);
-    if (errors.length) return { valid: false, errors };
-    const p = { ...input }, eta = p.efficiency / 100;
-    const margin = p.peak - p.offpeak / eta;
-    const initialEnergy = Math.min(p.capacity, p.daily);
-    let cumulative = -p.investment, discounted = -p.investment, recovery = null, discountedRecovery = null;
-    const rows = [{ year: 0, capacity: p.capacity, energy: 0, gross: 0, net: -p.investment, discountedNet: -p.investment, cumulative, discounted }];
-    for (let year = 1; year <= p.years; year++) {
-      const capacity = p.capacity * (1 - p.degradation / 100) ** (year - 1);
-      const energy = Math.min(p.daily, capacity);
-      const gross = energy * p.days * margin;
-      const net = gross - p.maintenance;
-      const discountedNet = net / (1 + p.discount / 100) ** year;
-      if (recovery === null && cumulative < 0 && cumulative + net >= 0) recovery = year - 1 + (-cumulative / net);
-      if (discountedRecovery === null && discounted < 0 && discounted + discountedNet >= 0) discountedRecovery = year - 1 + (-discounted / discountedNet);
-      cumulative += net;
-      discounted += discountedNet;
-      rows.push({ year, capacity, energy, gross, net, discountedNet, cumulative, discounted });
-    }
-    const firstYear = rows[1].net;
-    return { valid: true, params: p, margin, initialEnergy, recharge: initialEnergy / eta, ratio: p.offpeak / p.peak * 100,
-      firstYear, simplePayback: firstYear > 0 ? p.investment / firstYear : null,
-      recovery, discountedRecovery, npv: discounted, cumulative, rows };
+  function target(p,years){
+    const r=calculate(p);
+    if(!r.valid||r.delivered<=0||!Number.isFinite(years)||years<=0)return {feasible:false,reason:'no-energy'};
+    const requiredMargin=p.investment/(r.delivered*base.days*years);
+    const low=(2*base.midpoint-requiredMargin)/(1+1/base.efficiency),peak=2*base.midpoint-low;
+    if(low < -1e-10)return {feasible:false,reason:'negative-recharge',maxInvestment:2*base.midpoint*r.delivered*base.days*years,floor:r.floor};
+    return {feasible:true,low:Math.max(0,low),peak,gap:peak-Math.max(0,low),requiredMargin};
   }
-  globalThis.BESS = Object.freeze({ fields, defaults, scenarios, validate, calculate });
+  globalThis.TariffSimulator=Object.freeze({base,defaults,limits,calculate,target});
 })();
