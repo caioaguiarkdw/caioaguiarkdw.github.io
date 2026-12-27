@@ -24,6 +24,10 @@ span{color:#ffdd95;font-weight:650;font-size:.9rem}.row{margin:20px 0 10px}#stat
 #shelf{grid-template-columns:1fr;gap:10px}#shelf button{min-height:clamp(135px,20svh,204px);padding:15px 18px;border-radius:15px;font-size:15px}
 #shelf #play{min-height:120px}#shelf h2{font-size:30px;margin:3px 0}#shelf span{font-size:14px}
 .row{margin:13px 0 4px}#status{font-size:14px;margin:6px 0}}
+#shelf{grid-template-columns:repeat(2,1fr)}
+#shelf button{min-height:clamp(198px,30vh,295px)}
+@media(max-width:700px){#shelf{grid-template-columns:1fr;gap:9px}#shelf button,#shelf #play{min-height:clamp(109px,16svh,155px);padding:12px 16px}
+#shelf h2{font-size:clamp(26px,7.5vw,32px)}h1{font-size:36px;margin:13px 0}}
 </style></head><body>
 <main><header><b><img src="icone192.png" alt="">Caio Aguiar</b>Leitura privada</header>
 <h1>Minha estante</h1><div id="shelf"></div>
@@ -50,7 +54,7 @@ if(!secret){statusText.textContent='Abra o link privado na nota “Leitura no ce
 try{
 const k=Uint8Array.from(atob(secret.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
 const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
-statusText.textContent='Carregando as duas leituras…';
+statusText.textContent='Carregando a estante…';
 let response=await fetch('./biblioteca.bin');
 if(!response.ok)throw Error();
 const data=new Uint8Array(await response.arrayBuffer());
@@ -63,7 +67,7 @@ for(const [tag,t] of [['span',category],['h2',title],['div',subtitle]]){const el
 b.onclick=()=>openBook(i);q('#shelf').append(b)
 });
 const play=document.createElement('button');play.id='play';play.innerHTML='<span>Treino de memória</span><h2>Treinar orixás</h2>Pares e flashcards';
-play.onclick=()=>openBook(0,true);q('#shelf').children[0].after(play);
+play.onclick=()=>openBook(0,true);q('#shelf').children[0].after(play);if(books.length===3)play.after(q('#shelf').lastElementChild);
 label();save.hidden=false;statusText.textContent=stored?offline:hint;
 }catch{statusText.textContent='Não consegui abrir. Confira a conexão e abra novamente o link completo pelo Obsidian.'}
 }
