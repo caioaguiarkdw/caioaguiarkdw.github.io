@@ -19,7 +19,7 @@ span{color:#ffdd95;font-weight:650;font-size:.9rem}.row{margin:20px 0 10px}#stat
 #shelf{grid-template-columns:repeat(3,1fr);gap:12px}
 #shelf button{padding:20px;min-height:330px}
 #shelf h2{font-size:clamp(27px,3.5vw,39px)}
-#shelf #play{background:radial-gradient(circle at 90% 3%,transparent 0 28px,#f8d59140 29px 31px,transparent 32px 42px,#f8d59140 43px 45px,transparent 46px 56px,#f8d59140 57px 59px,transparent 60px),linear-gradient(130deg,#953e25,#56281e)}
+#shelf #play{position:relative;background:linear-gradient(125deg,#804733,#502d26)}#play .mente{position:absolute;right:6%;top:15%;height:36%;color:#f8d59b}
 @media(max-width:830px){main{padding:16px 0}header{padding-bottom:10px}h1{font-size:39px;margin:15px 0}
 #shelf{grid-template-columns:1fr;gap:10px}#shelf button{min-height:clamp(135px,20svh,204px);padding:15px 18px;border-radius:15px;font-size:15px}
 #shelf #play{min-height:120px}#shelf h2{font-size:30px;margin:3px 0}#shelf span{font-size:14px}
@@ -66,7 +66,7 @@ b.style.backgroundImage='linear-gradient(0deg,'+(i?'#09243d,#10304adc':'#032724,
 for(const [tag,t] of [['span',category],['h2',title],['div',subtitle]]){const el=document.createElement(tag);el.textContent=t;b.append(el)}
 b.onclick=()=>openBook(i);q('#shelf').append(b)
 });
-const play=document.createElement('button');play.id='play';play.innerHTML='<span>Treino de memória</span><h2>Treinar orixás</h2>Pares e flashcards';
+const play=document.createElement('button');play.id='play';play.innerHTML='<svg class="mente" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0)"><path d="M24 11C24 3 14 3 13 10C8 10 5 16 7 20C2 23 3 31 9 33C8 39 14 42 18 41C21 45 24 42 24 38Z M13 10Q12 15 17 16 M7 20Q12 18 14 23 M9 33Q10 28 16 29 M24 19Q18 20 19 25 M24 33Q17 33 18 41"/></g><g transform="translate(48 0) scale(-1 1)"><path d="M24 11C24 3 14 3 13 10C8 10 5 16 7 20C2 23 3 31 9 33C8 39 14 42 18 41C21 45 24 42 24 38Z M13 10Q12 15 17 16 M7 20Q12 18 14 23 M9 33Q10 28 16 29 M24 19Q18 20 19 25 M24 33Q17 33 18 41"/></g></svg><span>Orixás da Bahia</span><h2>Memorização</h2>Associações e cartões';
 play.onclick=()=>openBook(0,true);q('#shelf').children[0].after(play);if(books.length===3)play.after(q('#shelf').lastElementChild);
 label();save.hidden=false;statusText.textContent=stored?offline:hint;
 }catch{statusText.textContent='Não consegui abrir. Confira a conexão e abra novamente o link completo pelo Obsidian.'}
