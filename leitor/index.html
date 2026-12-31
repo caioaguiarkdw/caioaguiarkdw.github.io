@@ -28,11 +28,40 @@ span{color:#ffdd95;font-weight:650;font-size:.9rem}.row{margin:20px 0 10px}#stat
 #shelf button{min-height:clamp(198px,30vh,295px)}
 @media(max-width:700px){#shelf{grid-template-columns:1fr;gap:9px}#shelf button,#shelf #play{min-height:clamp(109px,16svh,155px);padding:12px 16px}
 #shelf h2{font-size:clamp(26px,7.5vw,32px)}h1{font-size:36px;margin:13px 0}}
-#reader.diet #exit{top:6px;left:7px;bottom:auto;right:auto;opacity:1;padding:7px 12px;box-shadow:none}</style></head><body>
-<main><header><b><img src="icone192.png" alt="">Caio Aguiar</b>Leitura privada</header>
-<h1>Minha estante</h1><div id="shelf"></div>
-<div class="row"><button hidden id="save">Guardar neste aparelho</button><button id="install" hidden>Instalar</button></div>
-<p id="status" role="status">Abrindo…</p></main>
+#reader.diet #exit{top:6px;left:7px;bottom:auto;right:auto;opacity:1;padding:7px 12px;box-shadow:none}[hidden]{display:none!important}body{background:#f6f4ec;color:#163f37}main{max-width:730px;width:92%;padding:16px 0 120px}header b{font:700 22px Georgia}small,#status,#noticeText{color:#566962;font:13px/1.5 system-ui}h1{font-size:clamp(34px,6vw,48px);margin:22px 0}h3{font:normal 25px Georgia;letter-spacing:-.7px;margin:22px 0 12px}.between,.actions,nav,#control,#timeline{display:flex;align-items:center;justify-content:space-between;gap:6px}.link{background:none;color:#136553;font-weight:650;padding:12px 0;cursor:pointer}.actions button,nav button{font:600 13px system-ui;flex:1;min-width:0;padding:10px 0;background:transparent;color:#17483d}.actions button{background:#e0ebe2;border-radius:15px}.actions button:nth-child(2){background:#f6e1c8;color:#844329}.actions button:nth-child(3){background:#e4e9d1}.actions button:last-child{background:#e0e6f0;color:#324967}svg.ico{width:24px;height:24px;display:block;margin:0 auto 5px}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);background:#fffef9;border-top:1px solid #deddd0;width:min(100%,760px);padding:5px 4px calc(5px + env(safe-area-inset-bottom));z-index:3}nav button.active{background:#164e42;color:white}#reader{z-index:6}.panel,.item,#detail{background:#fffef9;border:1px solid #e0dfd3;border-radius:16px;padding:14px;margin:9px 0}.item{display:flex;align-items:center;gap:10px;padding:12px;text-align:left;width:100%;color:inherit;font-size:15px;overflow-wrap:anywhere}.item em{font:600 13px system-ui;color:#934e2b;max-width:96px;flex:none;border-right:2px solid #edba77;padding-right:9px}.item small,.panel small{display:block}.item div{flex:1}.item button{padding:7px;font-size:13px}#continue{background-size:cover;background-position:center;width:100%;padding:20px;text-align:left;min-height:148px;display:flex;flex-direction:column;justify-content:end;align-items:start;border-radius:16px}#continue strong{font:28px Georgia;margin-bottom:7px}#continue small{color:white}#continue i{width:100%;background:#fff5;height:4px;margin-top:13px}#continue b{display:block;height:100%;background:#ffd280}
+#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#shelf button{min-height:166px;padding:14px}#shelf button div{display:none}#shelf h2{font:22px/1.1 Georgia;overflow-wrap:anywhere}#shelf button span{font-size:12px}#shelf #play{font-size:13px}#shelf #play svg{height:24%;top:8%}
+input:not([type=checkbox]),textarea,select{width:100%;max-width:100%;min-width:0;margin:6px 0 14px;padding:11px;background:#fcfbf6;color:inherit;font:16px system-ui;border:1px solid #c5cfc8;border-radius:9px}input[type=range]{accent-color:#146653}label,summary{font-size:14px;font-weight:600}summary{cursor:pointer;padding:16px 0}#jump{width:54%;margin:0}#weeks{height:clamp(245px,43dvh,490px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:#fffef9;border-radius:12px}.week{display:grid;grid-template-columns:repeat(7,1fr)}.week button{background:none;color:inherit;font-size:16px;padding:4px 0;height:55px;border-radius:0;border-bottom:1px solid #eceae2;position:relative}.week button:nth-child(n+6){color:#984724}.week .alt{background:#eff2e9}.week button.sel{background:#125346;color:white;border-radius:10px}.week button.now{box-shadow:inset 0 0 0 2px #d68246;border-radius:10px}.week button i{display:block;height:6px;line-height:0}.week button b{display:inline-block;border-radius:6px;width:6px;height:6px;background:#bc6d2e;margin:0 1px}.week button b:nth-child(2){background:#42af98}#dow{padding:13px 0;text-align:center;font-size:12px}.month{position:sticky;top:0;background:#e0ebe2;padding:7px 12px;font-size:14px;font-weight:bold;z-index:1}.month:first-letter{text-transform:uppercase}#detail .item{padding:9px 0;border:0;border-radius:0;border-bottom:1px solid #dfdfd3}#detail{margin-bottom:0}#clockBox{background:#113e38;padding:20px;color:white;text-align:center;border-radius:22px}#clockBox small{color:#d8e7de}#clockBox h2{font-size:30px;margin:25px 0 7px}#stage{color:#ffcf86;text-transform:uppercase;font-size:14px;letter-spacing:2px}#clock{font:500 clamp(62px,20vw,110px)/1.2 system-ui;letter-spacing:-.055em;font-variant-numeric:tabular-nums}#nextStep{font-size:14px;min-height:44px}#control button{background:#296057;padding:15px 0;flex:1}#control #pause{background:#ffd185;color:#173e39;font-weight:bold;flex:1.5}#timeline{gap:2px;margin:30px 0 10px}#timeline button{padding:0;height:24px;border-radius:3px;min-width:1px}#timeline button.cur{height:35px;outline:1px solid white}#plan .fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}#toast{position:fixed;bottom:98px;left:5%;right:5%;margin:auto;max-width:500px;border-radius:16px;padding:16px;color:white;background:#1b5047;z-index:10;box-shadow:0 2px 20px #0003}#queue .panel,#files{overflow-wrap:anywhere;white-space:pre-wrap}audio{max-width:100%}#queue img{display:block;max-width:100%;max-height:180px}#queue button{margin-top:9px}.solid{width:100%}#prefs{text-align:center}#prefs .row{justify-content:center}#status{font-size:12px}#memo textarea{resize:vertical}#memo button{font-size:14px}#files{font-size:13px;margin:10px 0}button{touch-action:manipulation}#snap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:12px;font-size:14px;padding:8px 12px}#reader.diet #snap{display:none}@media(max-width:355px){nav button,.actions button{font-size:11px}#shelf{grid-template-columns:1fr}#control button{font-size:14px}.item{font-size:14px}.link{font-size:14px}}
+#noticeForm button{display:block}#noticeForm .link{display:inline-block;padding-right:12px;font-size:14px}#noticeForm button:last-child{width:100%;margin-top:10px}#weeks{height:clamp(215px,37dvh,460px)}.week button{height:48px}#detail .item{margin:4px 0}#detail>small{display:block}
+
+#short{display:grid;grid-template-columns:1fr 1fr;gap:9px}#short button{padding:13px;display:grid;grid-template-columns:27px 1fr;text-align:left;gap:2px 9px;align-items:center;height:100%}#short svg{grid-row:1/3;margin:auto}#short strong{font-size:15px}#short small{line-height:1.35;font-size:12px;overflow-wrap:anywhere}#short small:empty{display:none}
+#weeks,#dow{margin-inline:max(-4vw,-22px);border-radius:0}#weeks{height:clamp(274px,43dvh,520px)}.week button{padding:4px 2px 4px 4px;min-width:0;height:76px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;background:#e6f1e6;border:1px solid #9fae9d24}.week .alt{background:#fffefa}.week button small{font-size:11px;color:inherit}.week button.sel{background:#15584b}.mini{font:600 clamp(10px,2.85vw,13px)/1.4 system-ui;min-width:0}.mini div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.mini div+div{border-top:1px solid #84a09066}.week button.now{border-radius:0}#clockBox h2{font-size:25px}#timeline{gap:1px}#timeline button.cur{z-index:1}#order button{padding:6px}#order .item{font-size:14px}#routine{font-weight:bold}#activeDay .link{font-size:14px}#summaryAuto{color:#11604e}
+</style></head><body>
+<main><header><b><img src="icone192.png" alt="">Estante</b><small id="data"></small></header>
+<div id="hub" hidden>
+<section id="hoje"><h1 id="oi"></h1><div id="short" class="actions"></div>
+
+<h3 id="readTitle">Continuar lendo</h3><button id="continue"></button><div class="between"><h3>Biblioteca</h3><small>Leituras e memorização</small></div><div id="shelf"></div></section>
+<section id="agenda" hidden><div class="between"><h1>Agenda</h1><button id="today">Hoje</button></div>
+<div class="between"><input type="date" id="jump" aria-label="Ir para a data"><button class="link" data-tab="avisos">Meus avisos →</button></div>
+<div class="week" id="dow"><b>Seg</b><b>Ter</b><b>Qua</b><b>Qui</b><b>Sex</b><b>Sáb</b><b>Dom</b></div>
+<div id="weeks"></div><div id="detail"><strong id="sel"></strong><div id="list"></div><button class="link" id="addReminder">＋ Novo aviso para esse dia</button></div></section>
+<section id="avisos" hidden><h1>Avisos</h1><div class="panel"><b>Agenda automática</b><p id="rules">Na véspera às 20h e uma hora antes do início. Sem horário, no dia às 12h. Em eventos de vários dias, os avisos se referem à abertura.</p><details><summary id="summaryAuto">Próximos avisos</summary><div id="autoList"></div></details></div><form id="noticeForm" class="panel"><label>Mensagem<input required maxlength="200" id="msg" placeholder="Aniversário amanhã"></label><label>Quando avisar<input required type="datetime-local" id="when"></label><button>Guardar aviso</button></form>
+<p id="noticeText">A Estante confere os horários enquanto está aberta. Para receber com o app fechado, importe o arquivo de calendário em um app que respeite os alarmes.</p>
+<button id="notify">Permitir notificações</button> <button id="ics">Baixar avisos .ics</button><div class="panel"><b>Estante no Android</b><p>O aplicativo instalado consulta as mudanças ao abrir. Use Atualizar para conferir agora.</p><button hidden id="exportRitmo">Exportar para versão antiga</button><p><label><input type="checkbox" id="nativeAlerts"> Receber avisos só pelo aplicativo Android</label></p><small>Marque depois de testar o APK. Isso evita avisos repetidos neste navegador.</small></div><div id="reminders"></div></section>
+<section id="treino" hidden><div class="between"><h1>Treino</h1><small id="dayName"></small></div><select id="routine" aria-label="Treino por dia"></select><div id="restDay" class="panel" hidden></div><div id="activeDay">
+<div id="clockBox"><div class="between"><small id="progress"></small><small id="total"></small></div><h2 id="ex"></h2><b id="stage"></b><div id="clock"></div><div id="nextStep"></div>
+<div id="control"><button id="minus">−5 s</button><button id="pause">Iniciar</button><button id="plus">+5 s</button></div>
+<div id="timeline"></div><div class="between"><small id="beeps"></small><small id="remain"></small></div></div>
+<div class="between"><button class="link" id="prev">← Anterior</button><button class="link" id="skip">Próxima etapa →</button></div>
+<div class="panel"><div class="between"><label><input id="sound" type="checkbox" checked> Apitos</label><button id="sample">Testar som</button></div><input type="range" id="volume" aria-label="Volume" min="0" max="100" value="25"><small>Com a tela bloqueada o navegador pode suspender os sons. Para sair da Estante, baixe os apitos e abra a faixa no seu player. Ele pode pausar a música.</small></div>
+<button class="link" id="wave">Baixar faixa de apitos</button><details><summary>Ajustar sequência</summary><form id="plan"><div id="exercises"></div><button type="button" class="link" id="more">＋ Exercício</button><button>Aplicar e reiniciar</button></form></details><button id="reset" class="link">Reiniciar treino</button><h3>Sequência do dia</h3><div id="order"></div></div></section>
+<section id="captura" hidden><h1>Notas</h1><form class="panel" id="memo"><label>Destino<select id="kind"><option>00 Entrada</option><option>Próximo prompt</option></select></label>
+<label>Assunto<input id="subject" maxlength="140" placeholder="Livro, projeto ou ideia"></label>
+<textarea id="note" placeholder="Escreva ou dite pelo microfone do teclado…" rows="4" aria-label="Sua nota"></textarea>
+<div class="between"><label class="link">＋ Foto ou áudio<input id="attach" type="file" accept="image/*,audio/*" multiple hidden></label><button type="button" id="mic">Gravar áudio</button></div><div id="files"></div><button class="solid">Salvar nota aqui</button></form>
+<div class="between"><h3>Na fila</h3><button id="download">Baixar cópia</button></div><small>Salvar mantém a nota neste navegador. Baixar cópia gera um arquivo sem senha em Downloads e mantém os originais. Envie a cópia ao PC para importar no Obsidian. Depois, selecione o recibo devolvido pelo PC e confirme a limpeza.</small><div id="queue"></div><button class="link" id="receipt">Usar recibo do computador para limpar</button><input type="file" id="proof" accept=".json" hidden></section>
+<nav></nav></div><div id="toast" hidden role="status"></div><section id="prefs"><div class="row"><button hidden id="save">Guardar neste aparelho</button><button id="install" hidden>Instalar</button></div>
+<p id="status" role="status">Abrindo…</p></section></main>
 <div hidden id="reader"><iframe title="Leitura"></iframe><button id="exit">Estante</button></div>
 <script>
 const q=s=>document.querySelector(s),statusText=q('#status'),save=q('#save'),slot='caio-estante-key-v1';
@@ -42,10 +71,10 @@ try{if(!secret)secret=localStorage.getItem(slot);stored=!!secret&&secret===local
 const offline='Acesso salvo neste navegador. No seu aparelho, você pode abrir o aplicativo sem o link privado. A dieta do grupo exige internet.';
 const hint='Para instalar, guarde o acesso no seu aparelho e use o menu do navegador. Qualquer pessoa com acesso a este perfil poderá ler e editar a dieta do grupo.';
 const label=()=>save.textContent=stored?'Esquecer acesso':'Guardar neste aparelho';
-function home(){const frame=document.createElement('iframe');frame.title='Leitura';q('iframe').replaceWith(frame);q('#reader').hidden=true;document.body.style.overflow=''}
-window.onpopstate=home;q('#exit').onclick=home;
+function home(){const frame=document.createElement('iframe');frame.title='Leitura';q('iframe').replaceWith(frame);q('#reader').hidden=true;document.body.style.overflow='';if(books)resumo()}
+window.onpopstate=()=>{if(!books)return;home();vista(history.state?.tab||'hoje',false)};q('#exit').onclick=()=>history.back();
 function openBook(i,play=false){
-const diet=books[i].title==='Monte a sua dieta';
+if(books[i].title!=='Monte a sua dieta'&&!play)localStorage.setItem('ultimoLivro',books[i].title);const diet=books[i].title==='Monte a sua dieta';
 q('#reader').classList.toggle('diet',diet);
 if(diet)q('iframe').allow='clipboard-write';
 q("iframe").name=play?"treino":"leitura";q("iframe").contentWindow.name=q("iframe").name;
@@ -67,13 +96,13 @@ books.forEach(({title,category,subtitle,cover},i)=>{
 const b=document.createElement('button');
 b.style.backgroundImage='linear-gradient(0deg,'+(i?'#09243d,#10304adc':'#032724,#063d37dc')+' 32%,transparent 100%),url('+cover+')';
 for(const [tag,t] of [['span',category],['h2',title],['div',subtitle]]){const el=document.createElement(tag);el.textContent=t;b.append(el)}
-b.onclick=()=>openBook(i);q('#shelf').append(b)
+b.onclick=()=>openBook(i);if(title!=='Monte a sua dieta')q('#shelf').append(b)
 });
 const play=document.createElement('button');play.id='play';play.innerHTML='<svg class="mente" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0)"><path d="M24 11C24 3 14 3 13 10C8 10 5 16 7 20C2 23 3 31 9 33C8 39 14 42 18 41C21 45 24 42 24 38Z M13 10Q12 15 17 16 M7 20Q12 18 14 23 M9 33Q10 28 16 29 M24 19Q18 20 19 25 M24 33Q17 33 18 41"/></g><g transform="translate(48 0) scale(-1 1)"><path d="M24 11C24 3 14 3 13 10C8 10 5 16 7 20C2 23 3 31 9 33C8 39 14 42 18 41C21 45 24 42 24 38Z M13 10Q12 15 17 16 M7 20Q12 18 14 23 M9 33Q10 28 16 29 M24 19Q18 20 19 25 M24 33Q17 33 18 41"/></g></svg><span>Orixás da Bahia</span><h2>Memorização</h2>Três modos de associação';
 play.onclick=()=>openBook(0,true);q('#shelf').children[0].after(play);
 const article=books.findIndex(book=>book.title==='Suriname');
-if(article>0)q('#shelf').append(q('#shelf').children[article+1]);
-label();save.hidden=false;statusText.textContent=stored?offline:hint;
+
+await iniciar(key);label();save.hidden=false;statusText.textContent=stored?offline:hint;
 }catch{statusText.textContent='Não consegui abrir. Confira a conexão e abra novamente o link completo pelo Obsidian.'}
 }
 save.onclick=async()=>{
@@ -88,5 +117,309 @@ localStorage.setItem(slot,secret);stored=true;label();statusText.textContent=off
 }catch{statusText.textContent='Não foi possível salvar o acesso. Tente novamente online em uma janela normal.'}finally{save.disabled=false}
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=q('#install');b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}});
+const ids=['hoje','agenda','treino','dieta','captura'],labels=['Hoje','Agenda','Treino','Dieta','Notas'],icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M7 15H10','M9 2H15M12 2V5M18 6L20 4M12 9V14L15 16M20 14A8 8 0 1 1 4 14A8 8 0 1 1 20 14','M12 21C2 20 2 5 8 7L12 8L16 7C23 5 21 20 12 21ZM12 7Q12 2 17 2Q17 6 12 7','M4 4H20V20H4ZM12 8V16M8 12H16']
+function node(tag,t,cl){let n=document.createElement(tag);if(t!=null)n.textContent=t;if(cl)n.className=cl;return n}
+let toastTime
+function toast(t){q('#toast').hidden=false;q('#toast').textContent=t;clearTimeout(toastTime);toastTime=setTimeout(()=>q('#toast').hidden=true,4500)}
+let defaults=[],rules={},events=[],tab='hoje',alerts=JSON.parse(localStorage.getItem('avisos1')||'[]')
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),date=k=>new Date(k+'T12:00'),add=(d,i)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12),fmt=(d,opt)=>d.toLocaleDateString('pt-BR',opt),today=()=>iso(new Date)
+let chosen=today()
+async function iniciar(key){
+ const res=await fetch('./agenda.bin');if(!res.ok)throw Error('Agenda')
+ const bytes=new Uint8Array(await res.arrayBuffer())
+ let payload=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))))
+ events=payload.eventos;week=payload.semana;defaults=payload.planos;rules=payload.regras;automatic=schedule(events);startRoutine()
+ for(const [i,id]of ids.entries()){
+ const el=node('button');el.dataset.tab=id;el.innerHTML='<svg class="ico" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'+labels[i]
+ if(i){let card=el.cloneNode(true);card.replaceChildren(card.firstChild,node('strong',labels[i]),node('small',''));q('#short').append(card)}q('nav').append(el)}
+ document.querySelectorAll('[data-tab]').forEach(n=>n.onclick=()=>vista(n.dataset.tab))
+ q('#hub').hidden=false
+ q('#rules').textContent='Véspera às '+rules.vespera+' e '+rules.antecedencia+' min antes do início. Sem horário, no dia às '+rules.semHora+'. Eventos de vários dias usam a abertura.'
+ const snap=node('button','＋ Nota');snap.id='snap';q('#reader').append(snap)
+ snap.onclick=()=>{let d=q('iframe').contentDocument,part=d?.querySelector('#read:not([hidden]) h2')?.innerText||'',sel=d?.getSelection()?.toString().slice(0,550)||''
+ q('#subject').value=[localStorage.ultimoLivro,part].filter(Boolean).join(' · ');if(sel)q('#note').value+='\n“'+sel+'”\n';home();history.replaceState({tab:'captura'},'',location.pathname);vista('captura',false)}
+ vista('hoje',false);planner();paint();check();setInterval(check,15000)
+}
+function vista(id,push=true){
+ if(id==='dieta'){openBook(books.findIndex(b=>b.title==='Monte a sua dieta'));return}
+ if(push&&id!==tab)history.pushState({tab:id},'',location.pathname)
+ tab=id;for(let n of document.querySelectorAll('#hub>section'))n.hidden=n.id!==id
+ for(let n of document.querySelectorAll('nav button'))n.classList.toggle('active',n.dataset.tab===(id==='avisos'?'agenda':id))
+ q('#prefs').hidden=id!=='hoje';window.scrollTo(0,0)
+ if(id==='hoje')resumo()
+ if(id==='agenda')calendar(chosen)
+ if(id==='avisos')renderAlerts()
+ if(id==='captura')loadNotes()
+}
+function entries(){return events.concat(alerts.map(a=>({day:a.at.slice(0,10),end:a.at.slice(0,10),time:a.at.slice(11),title:a.text,cat:'aviso'}))).sort((a,b)=>a.day.localeCompare(b.day)||a.time.localeCompare(b.time))}
+function row(ev,when,rem=false){
+ const z=node('div',null,'item'),b=node('div',ev.title)
+ z.append(node('em',when||'Sem hora'),b);b.append(node('small',ev.cat+(ev.day!==ev.end?' · até '+fmt(date(ev.end),{day:'numeric',month:'short'}):'')))
+ if(rem){const btn=node('button','Avisar');btn.onclick=()=>reminder(ev);z.append(btn)}
+ return z
+}
+function resumo(){
+ let d=new Date,day=today()
+ q('#oi').textContent=(d.getHours()<12?'Bom dia':d.getHours()<18?'Boa tarde':'Boa noite')+', Caio'
+ q('#data').textContent=fmt(d,{weekday:'short',day:'numeric',month:'short'})
+ const cards=q('#short').children,dayEvents=events.filter(x=>x.day<=day&&x.end>=day).sort((a,b)=>a.time.localeCompare(b.time))
+ cards[0].querySelector('strong').textContent='Hoje, '+d.getDate()
+ cards[0].querySelector('small').textContent=dayEvents.map(x=>[x.time,x.title].filter(Boolean).join(' ')).join(' · ')||'Agenda livre'
+ cards[1].querySelector('strong').textContent=week[d.getDay()][1]
+ cards[1].querySelector('small').textContent=week[d.getDay()][2].length?week[d.getDay()][2].length+' exercícios':d.getDay()?'Natação':'Dia livre'
+ cards[2].querySelector('strong').textContent='Sua dieta'
+ cards[3].querySelector('small').textContent='Texto, foto ou áudio'
+ let pos=JSON.parse(localStorage.getItem('africa-leitura-29-v1')||'{}'),last=localStorage.ultimoLivro||'Histórias da África',i=Math.max(0,books.findIndex(x=>x.title===last)),b=books[i],c=q('#continue')
+ let africa=b.title==='Histórias da África',pct=africa?Math.round(100*(pos.finished?.length||0)/49):0
+ q('#readTitle').textContent=localStorage.ultimoLivro||pos.at>=0?'Continuar lendo':'Para ler'
+ c.style.backgroundImage='linear-gradient(0deg,#102f2c 3%,#12302d94,transparent),url('+b.cover+')'
+ c.replaceChildren(node('strong',b.title),node('small',africa&&pos.at>=0?'Seção '+(pos.at+1)+' de 49 · '+pct+'% concluído':'Abrir leitura →'))
+ if(africa&&pos.at>=0){let bar=node('i'),fill=node('b');fill.style.width=pct+'%';bar.append(fill);c.append(bar)}
+ c.onclick=()=>{openBook(i);if(africa&&pos.at>=0)q('iframe').addEventListener('load',()=>q('iframe').contentDocument.querySelector('#go')?.click(),{once:true})}
+}
+function calendar(k){
+ let root=q('#weeks'),ls=entries();root.replaceChildren();select(k)
+ let d=add(date(k),-((date(k).getDay()+6)%7)-7*54),last=''
+ for(let i=0;i<112;i++){
+ let line=node('div',null,'week')
+ for(let j=0;j<7;j++,d=add(d,1)){
+ let key=iso(d),day=node('button',d.getDate(),(d.getMonth()%2?'alt ':'')+(key===k?'sel ':'')+(key===today()?'now':''))
+ let items=ls.filter(x=>x.day<=key&&x.end>=key)
+ day.replaceChildren()
+ let desc=node('div',null,'mini')
+ for(let x of items.slice(0,2)){let a=node('div',x.title.replace(/^[^\p{L}0-9]+/u,''));desc.append(a)}
+ if(items.length>2)desc.append(node('div','+'+(items.length-2)))
+ day.append(desc,node('small',d.getDate()===1?'1 '+fmt(d,{month:'short'}).slice(0,3):d.getDate()))
+ day.dataset.date=key;day.setAttribute('aria-label',fmt(d,{dateStyle:'full'})+' '+items.map(x=>x.title).join(', '))
+ line.append(day);day.onclick=()=>select(key)
+ }
+ root.append(line)
+ }
+ root.scrollTop=q('#weeks .sel').getBoundingClientRect().top-root.getBoundingClientRect().top+root.scrollTop-78
+}
+function select(k){
+ chosen=k;q('#jump').value=k;q('#weeks .sel')?.classList.remove('sel');q('[data-date="'+k+'"]')?.classList.add('sel')
+ q('#sel').textContent=fmt(date(k),{weekday:'long',day:'numeric',month:'long'})
+ const a=entries().filter(x=>x.day<=k&&x.end>=k)
+ q('#list').replaceChildren(...a.map(x=>row(x,x.time,x.cat!=='aviso')))
+ if(!a.length)q('#list').append(node('small','Nenhum compromisso registrado.'))
+}
+q('#today').onclick=()=>calendar(today());q('#jump').onchange=e=>{if(e.target.value)calendar(e.target.value)}
+function reminder(ev){let k=chosen;q('#msg').value=ev?.title||'';q('#when').value=k+'T09:00';vista('avisos')}
+q('#addReminder').onclick=()=>reminder()
+function saveAlerts(){localStorage.setItem('avisos1',JSON.stringify(alerts))}
+for(let days of [1,7]){let btn=node('button',days===1?'Na véspera':'Uma semana antes','link');btn.type='button';btn.onclick=()=>q('#when').value=iso(add(date(chosen),-days))+'T09:00';q('#when').parentNode.after(btn)}
+q('#noticeForm').onsubmit=e=>{e.preventDefault();alerts.push({at:q('#when').value,text:q('#msg').value,id:crypto.randomUUID()});alerts.sort((a,b)=>a.at.localeCompare(b.at));saveAlerts();renderAlerts();e.target.reset();toast('Aviso salvo neste aparelho')}
+function renderAlerts(){const root=q('#reminders');root.replaceChildren();for(let a of alerts){
+ const line=node('div',null,'item'),b=node('div',a.text),del=node('button','Excluir')
+ b.append(node('small',new Date(a.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})))
+ del.onclick=()=>{alerts=alerts.filter(i=>i.id!==a.id);saveAlerts();renderAlerts()};line.append(b,del);root.append(line)}
+ renderUpcoming();q('#ics').disabled=!alerts.length&&!upcoming().length
+}
+q('#notify').onclick=async()=>{if(!('Notification'in window)||!navigator.serviceWorker)return toast('Este navegador não oferece avisos locais.')
+ let ok=await Notification.requestPermission();if(ok==='granted')await navigator.serviceWorker.register('./sw.js');toast(ok==='granted'?'Notificações permitidas enquanto a Estante estiver ativa.':'Notificações desativadas.')}
+function download(data,name,type){let el=node('a'),url=URL.createObjectURL(new Blob([data],{type}));el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+q('#ics').onclick=()=>{
+ const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+ let ls=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Estante//Avisos//PT']
+ for(let a of [...upcoming(),...alerts]){let t=a.text.replaceAll('\\','\\\\').replaceAll(',','\\,').replaceAll(';','\\;')
+ ls.push('BEGIN:VEVENT','UID:'+a.id+'@estante','DTSTAMP:'+stamp(new Date),'DTSTART:'+stamp(new Date(a.at)),'SUMMARY:'+t,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+t,'END:VALARM','END:VEVENT')}
+ download(ls.concat('END:VCALENDAR','').join('\r\n'),'Avisos.ics','text/calendar')}
+
+let week=[]
+let dow=new Date().getDay(),plan=[]
+function startRoutine(){for(let i of [1,2,3,4,5,6,0])q('#routine').add(new Option(week[i][0]+' · '+week[i][1]+(i===2||i===5?' · Natação':''),i))
+chooseDay(dow)}
+function chooseDay(i){
+ if(playing||elapsed>0&&elapsed<lengthS){
+ if(!confirm('Encerrar a sequência atual para mudar de dia?')){q('#routine').value=dow;return}
+ if(playing)toggle()}
+ elapsed=0;dow=i;q('#routine').value=i
+ let [name,label,ex]=week[i]
+ const saved=JSON.parse(localStorage.getItem('ajuste-'+i)||'null')
+ plan=saved?.base===JSON.stringify(defaults[i])?saved.plan:defaults[i]
+ q('#dayName').textContent=i===new Date().getDay()?'Hoje':name
+ q('#activeDay').hidden=!plan.length;q('#restDay').hidden=!!plan.length
+ q('#restDay').textContent=i?'Natação · sessão livre, sem tempos definidos.':'Descanso · sem treino programado.'
+ buildSteps();planner();paint()
+}
+q('#routine').onchange=e=>chooseDay(+e.target.value)
+let steps=[],lengthS=0,elapsed=0,baseTime=0,playing=false,ctx,wake,current=-1
+function planner(){
+ let box=q('#exercises');box.replaceChildren()
+ for(let x of plan){
+ let el=node('div',null,'panel')
+ el.innerHTML='<label>Exercício<input maxlength="70" required></label><div class="fields">'+['Séries','Execução (s)','Descanso (s)','Montagem (s)'].map((t,j)=>'<label>'+t+'<input type="number" min="'+(j<2?1:0)+'" max="'+(j?3600:30)+'" required></label>').join('')+'</div><button type="button" class="link">Remover</button>'
+ el.querySelectorAll('input').forEach((v,i)=>v.value=x[['name','sets','work','rest','prep'][i]])
+ el.querySelector('button').onclick=()=>{if(box.childElementCount>1)el.remove()}
+ box.append(el)
+ }
+}
+function takePlan(){return Array.from(q('#exercises').children,el=>{let [name,sets,work,rest,prep]=Array.from(el.querySelectorAll('input'),x=>x.value);return {name,sets:+sets,work:+work,rest:+rest,prep:+prep}})}
+q('#more').onclick=()=>{let old=plan;plan=takePlan().concat({name:'',sets:3,work:40,rest:60,prep:60});planner();plan=old}
+q('#plan').onsubmit=e=>{e.preventDefault();if(playing)toggle();plan=takePlan();localStorage.setItem('ajuste-'+dow,JSON.stringify({base:JSON.stringify(defaults[dow]),plan}));elapsed=0;buildSteps();paint();q('#treino details').open=false;scrollTo(0,0)}
+function buildSteps(){
+ steps=[];lengthS=0
+ function addStep(ex,stage,duration,type){if(duration>0){steps.push({ex,stage,duration,type,start:lengthS});lengthS+=duration}}
+ plan.forEach((x,i)=>{addStep(x.name,i?'Troca de equipamento':'Preparação',x.prep,0)
+ for(let j=1;j<=x.sets;j++){addStep(x.name,'Série '+j+' / '+x.sets,x.work,1);if(j<x.sets)addStep(x.name,'Descanso',x.rest,2)}})
+ q('#timeline').replaceChildren(...steps.map((x,i)=>{let b=node('button');b.style.flex=x.duration;b.title=x.ex+' · '+x.stage+' · '+x.duration+' s';b.setAttribute('aria-label',b.title);b.onclick=()=>seek(x.start);return b}))
+ q('#order').replaceChildren(...plan.map((x,i)=>{
+ let b=node('button',null,'item');b.append(node('em',pad(i+1)),node('div',x.name))
+ b.lastChild.append(node('small',x.sets+' × '+x.work+' s · pausa '+x.rest+' s · preparo '+x.prep+' s'))
+ let idx=plan.slice(0,i).reduce((n,v)=>n+Number(v.prep>0)+v.sets+(v.rest?v.sets-1:0),0)
+ b.onclick=()=>{seek(steps[idx].start);scrollTo(0,0)};return b}))
+}
+function audioOn(){if(window.AudioContext){ctx??=new AudioContext();ctx.resume().catch(()=>{})}}
+function tone(type=1){
+ if(!ctx||!q('#sound').checked)return
+ let n=[3,1,2,1][type]
+ for(let i=0;i<n;i++){
+ const o=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime+i*.17,d=type===3?.48:.105
+ o.frequency.value=[670,940,570,810][type]
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(+q('#volume').value*.0016,at+.009);g.gain.linearRampToValueAtTime(0,at+d)
+ o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+d+.01)
+ }}
+q('#sample').onclick=()=>{audioOn();tone(2)}
+const clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))
+function nowS(){return playing?Math.min(lengthS,Math.max(0,(Date.now()-baseTime)/1000)):elapsed}
+function paint(auto=false){
+ let t=nowS(),i=steps.findIndex(x=>t<x.start+x.duration),x=steps[i]
+ if(auto&&playing&&i!==current)tone(x?.type??3)
+ current=i
+ if(!x&&playing){elapsed=lengthS;playing=false;wake?.release()}
+ q('#clock').textContent=clock(x?Math.ceil(x.duration+x.start-t):0)
+ q('#progress').textContent=x?'Etapa '+(i+1)+' de '+steps.length:'Concluído'
+ q('#ex').textContent=x?.ex||'Treino concluído'
+ q('#stage').textContent=x?.stage||'Fim'
+ q('#total').textContent=clock(t)+' / '+clock(lengthS)
+ q('#remain').textContent='Faltam '+clock(Math.ceil(lengthS-t))
+ q('#beeps').textContent=(x?steps.length-i:0)+' sinais restantes'
+ q('#nextStep').textContent=x?(steps[i+1]?'A seguir · '+steps[i+1].ex+' · '+steps[i+1].stage:'Última etapa'):''
+ q('#pause').textContent=playing?'Pausar':!x?'Repetir':t?'Retomar':'Iniciar'
+ Array.from(q('#timeline').children).forEach((b,j)=>{let step=steps[j],pct=Math.min(100,Math.max(0,100*(t-step.start)/step.duration));b.classList.toggle('cur',j===i);b.style.background='linear-gradient(90deg,#ffce80 '+pct+'%,'+['#57746d','#9fcbb8','#39877c'][step.type]+' '+pct+'%)'})
+}
+function seek(v){elapsed=Math.min(lengthS,Math.max(0,v));baseTime=Date.now()-elapsed*1000;paint()}
+async function awake(){try{let l=await navigator.wakeLock.request('screen');if(playing)wake=l;else l.release()}catch{}}
+function toggle(){if(playing){elapsed=nowS();playing=false;wake?.release()}else{audioOn();if(elapsed>=lengthS)elapsed=0;baseTime=Date.now()-elapsed*1000;playing=true;awake();if(!elapsed)tone(steps[0].type)}paint()}
+q('#pause').onclick=toggle;q('#prev').onclick=()=>seek(steps[Math.max(0,current<0?steps.length-1:current-1)].start)
+q('#skip').onclick=()=>seek(current<0?lengthS:steps[current+1]?.start??lengthS)
+q('#minus').onclick=()=>seek(nowS()-5);q('#plus').onclick=()=>seek(nowS()+5)
+q('#reset').onclick=()=>{if(playing)toggle();seek(0)}
+setInterval(()=>{if(playing)paint(true)},100)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&playing){awake();paint(true)}})
+
+let database,recorder,files=[],urls=[],notes=[]
+function db(){return database??=new Promise((ok,no)=>{let req=indexedDB.open('entrada-pessoal',1);req.onupgradeneeded=()=>req.result.createObjectStore('itens',{keyPath:'id'});req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})}
+async function tx(fn){let d=await db();return new Promise((ok,no)=>{let t=d.transaction('itens','readwrite'),s=t.objectStore('itens'),r=fn(s);t.oncomplete=()=>ok(r?.result);t.onabort=()=>no(t.error)})}
+function listFiles(){q('#files').replaceChildren(...files.map((x,i)=>{let b=node('button',x.name+' ×','link');b.type='button';b.onclick=()=>{files.splice(i,1);listFiles()};return b}))}
+q('#attach').onchange=e=>{files.push(...e.target.files);e.target.value='';listFiles()}
+q('#mic').onclick=async()=>{
+ if(recorder?.state==='recording'){recorder.stop();return}
+ let stream
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);let chunks=[]
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+ recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(chunks.length)files.push(new File(chunks,['Voz-'+Date.now()+(recorder.mimeType.includes('mp4')?'.m4a':'.webm')],{type:recorder.mimeType}));q('#mic').textContent='Gravar áudio';listFiles();q('#memo .solid').disabled=false}
+ recorder.start();q('#mic').textContent='Parar gravação';q('#memo .solid').disabled=true
+ }catch{stream?.getTracks().forEach(t=>t.stop());toast('Microfone indisponível. Use o ditado do teclado ou anexe um áudio.')}
+}
+q('#memo').onsubmit=async e=>{
+ e.preventDefault();if(!files.length&&!q('#note').value.trim())return toast('Escreva uma nota ou adicione um arquivo.')
+ let entry={id:crypto.randomUUID(),created:new Date().toISOString(),kind:q('#kind').value,subject:q('#subject').value,text:q('#note').value,files}
+ try{await tx(s=>s.add(entry));q('#memo').reset();files=[];listFiles();await loadNotes();toast('Captura guardada no aparelho.')}catch{toast('Não consegui salvar. Confira o espaço livre.')}
+}
+async function loadNotes(){
+ try{notes=await tx(s=>s.getAll())}catch{return toast('Armazenamento local indisponível.')}
+ urls.forEach(x=>URL.revokeObjectURL(x));urls=[]
+ q('#queue').replaceChildren();q('#download').disabled=!notes.length;q('#receipt').hidden=!notes.length
+ for(let m of notes.sort((a,b)=>b.created.localeCompare(a.created))){
+ let c=node('div',null,'panel');c.append(node('small',m.kind+' · '+new Date(m.created).toLocaleString('pt-BR')),node('strong',m.subject),node('div',m.text))
+ for(let file of m.files){let el=node(file.type.startsWith('image/')?'img':'audio');el.controls=true;el.src=URL.createObjectURL(file);urls.push(el.src);c.append(el)}
+ q('#queue').append(c)
+ }}
+async function packFile(f){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok({name:f.name,type:f.type,data:r.result.split(',')[1]});r.onerror=no;r.readAsDataURL(f)})}
+q('#download').onclick=async()=>{
+ q('#download').disabled=true
+ try{let items=[];for(let m of notes)items.push({...m,files:await Promise.all(m.files.map(packFile))})
+ download(JSON.stringify({format:'estante-1',items}),'Capturas-'+today()+'.json','application/json')
+ toast('Exportação preparada. Os originais continuam aqui.')}catch{toast('Falha ao exportar. Os originais continuam aqui.')}finally{q('#download').disabled=false}}
+q('#receipt').onclick=()=>q('#proof').click()
+q('#proof').onchange=async e=>{
+ try{let x=JSON.parse(await e.target.files[0].text());if(x.format!=='recibo-estante-1')throw Error()
+ let ids=notes.filter(m=>x.ids.includes(m.id)).map(m=>m.id)
+ if(!ids.length)return toast('Nenhum item correspondente.')
+ if(confirm('Apagar deste aparelho as '+ids.length+' capturas confirmadas no computador?')){await tx(s=>{for(let id of ids)s.delete(id)});await loadNotes()}
+ }catch{toast('Selecione o recibo gerado na importação.')}finally{e.target.value=''}}
+
+function signals(){
+ return [...steps.map(x=>[x.start,x.type]),[lengthS,3]]
+}
+function waveFile(){
+ const rate=8000,n=(lengthS+1)*rate
+ if(n>100000000)throw Error('Sequência longa demais para a memória disponível.')
+ const buffer=new Uint8Array(n+44),v=new DataView(buffer.buffer),txt=(i,x)=>buffer.set(new TextEncoder().encode(x),i),u32=(i,x)=>v.setUint32(i,x,true),u16=(i,x)=>v.setUint16(i,x,true)
+ txt(0,'RIFF');u32(4,n+36);txt(8,'WAVEfmt ');u32(16,16);u16(20,1);u16(22,1);u32(24,rate);u32(28,rate);u16(32,1);u16(34,8);txt(36,'data');u32(40,n)
+ buffer.fill(128,44)
+ for(const [start,type]of signals()){
+ const f=[670,940,570,810][type],len=type===3?.48:.105
+ for(let k=0;k<[3,1,2,1][type];k++){
+ let offset=44+Math.round((start+k*.17)*rate)
+ for(let j=0;j<rate*len;j++){let t=j/rate;buffer[offset+j]=Math.round(128+Math.min(t/.009,1,(len-t)/len)*Math.sin(2*Math.PI*f*t)*Math.max(1,+q('#volume').value)*.92)}
+ }}
+ return buffer
+}
+q('#wave').onclick=()=>{try{download(waveFile(),'Estante-'+week[dow][0]+'.wav','audio/wav');toast('Abra a faixa desde o início no player. Desative pular silêncios.')}catch{toast('Não foi possível montar essa faixa. Confira a duração.')}}
+
+let automatic=[]
+function schedule(items){
+ return items.flatMap((e,i)=>{
+ let m=e.time.match(/^(\d{1,2})[h:](\d{2})?/),start=date(e.day),before=add(start,-1)
+ before.setHours(...rules.vespera.split(':').map(Number),0,0);start.setHours(...rules.semHora.split(':').map(Number),0,0)
+ if(m){start.setHours(+m[1],+(m[2]||0),0,0);start.setMinutes(start.getMinutes()-rules.antecedencia)}
+ const hash=Array.from(e.title+e.day+e.time).reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261)
+ return [before,start].map((d,k)=>({id:'auto-'+hash+'-'+k,at:iso(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes()),text:(k?(m?'Em '+rules.antecedencia+' min':'Hoje'):'Amanhã')+' · '+e.title+(e.time?' · '+e.time:'')}))
+ }).concat(rules.extras.map((e,i)=>({...e,id:'extra-'+e.at+'-'+i}))).sort((a,b)=>a.at.localeCompare(b.at))
+}
+function upcoming(){return automatic.filter(a=>new Date(a.at)>new Date)}
+function renderUpcoming(){
+ const next=upcoming();q('#summaryAuto').textContent=next.length+' avisos programados'
+ q('#autoList').replaceChildren(...next.map(a=>{let d=node('div',null,'item'),b=node('div',a.text);b.append(node('small',new Date(a.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})));d.append(b);return d}))
+}
+let sent=new Set(JSON.parse(localStorage.getItem('enviados1')||'[]'))
+let checking=false
+async function check(){
+ if(checking||!books||!events.length||localStorage.ritmoOnly==='1')return
+ checking=true
+ try{
+ if(tab==='hoje')resumo()
+ const due=[...automatic,...alerts].filter(a=>!a.done&&!sent.has(a.id)&&new Date(a.at)<=new Date&&Date.now()-new Date(a.at)<3600000*5)
+ if(!due.length)return
+ let shown=[]
+ for(let a of due){
+ let ok=false
+ if(window.Notification?.permission==='granted'&&navigator.serviceWorker){
+ try{let reg=await navigator.serviceWorker.getRegistration()
+ if(reg?.active){await reg.showNotification('Estante',{body:a.text,tag:a.id,icon:'icone192.png'});ok=true}}catch{}}
+ if(!document.hidden){shown.push(a.text);ok=true}
+ if(ok){sent.add(a.id);a.done=true}
+ }
+ if(shown.length)toast(shown.join(' • '))
+ localStorage.setItem('enviados1',JSON.stringify([...sent].slice(-600)));saveAlerts()
+ }finally{checking=false}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()})
+
+q('#nativeAlerts').checked=localStorage.ritmoOnly==='1'
+q('#nativeAlerts').onchange=e=>localStorage.ritmoOnly=e.target.checked?'1':'0'
+q('#exportRitmo').onclick=()=>{
+ const items=events.filter(e=>e.day>=today()).map(e=>{
+  const m=e.time.match(/^(\d{1,2})[h:](\d{2})?/)
+  return {day:e.day,title:e.title,time:m?pad(+m[1])+':'+(m[2]||'00'):''}
+ })
+ for(let a of alerts.filter(a=>new Date(a.at)>new Date))items.push({manual:true,day:a.at.slice(0,10),time:a.at.slice(11,16),title:a.text})
+ download(JSON.stringify({format:'estante-avisos-1',items}),'Agenda-Estante.json','application/json')
+}
+
 start();
 </script></body></html>

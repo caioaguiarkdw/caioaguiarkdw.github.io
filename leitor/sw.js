@@ -1,5 +1,5 @@
-const nameCache='estante-privada-v1';
-const files=['./','./biblioteca.bin','./app.webmanifest','./icone192.png','./icone512.png'];
+const nameCache='estante-privada-v2';
+const files=['./','./biblioteca.bin','./agenda.bin','./app.webmanifest','./icone192.png','./icone512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(nameCache).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
